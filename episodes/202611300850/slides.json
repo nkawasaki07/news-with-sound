@@ -1,0 +1,129 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年11月30日（月）",
+  "subTheme": "セキュリティ",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "MCPサーバーがスキルを配れるように、Skills over MCPがベータ公開",
+      "published": "2026年11月24日",
+      "source": "Claude公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "MCPサーバーが、ツールと一緒に「使い方の手順」も届けられるようになった",
+          "sub": "Anthropicが11/24、Skills over MCPをClaudeとClaude Codeでパブリックベータ公開"
+        },
+        {
+          "layout": "points",
+          "heading": "スキルはこう動く",
+          "points": [
+            "スキルは必要なときだけ読み込まれ、文脈を圧迫しにくい",
+            "サーバーを更新すれば自動で反映。利用者の追加インストールは不要",
+            "Pro・Max・Ultraは既定で有効。Teamは管理者が有効化する",
+            "例: Shopifyはストア設計、HubSpotはオンボーディングの手順を提供"
+          ]
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "同時に正式版になった機能",
+          "before": { "label": "これまで", "text": "ツール呼び出しが終わるまでClaudeは次に進めなかった" },
+          "after": { "label": "タスク（一般提供）", "text": "時間のかかる処理を裏で走らせ、終わったら結果を受け取る" },
+          "note": "途中でユーザーに確認を求めるエリシテーションも一般提供。ファイルアップロードは近日提供"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "MCPサーバーを作っている", "then": "ツール説明に加えて、手順をスキルとして配れないか検討する", "tone": "action" },
+            { "when": "Enterpriseプランで使いたい", "then": "スキルは「近日対応」。タスク等はTeam・Enterpriseへ順次展開中", "tone": "info" },
+            { "when": "文脈削減の効果を期待", "then": "ツール検索で85%超削減はAnthropicの発表値", "tone": "warn" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "独自エンジンのブラウザLadybirdがアルファ版に",
+      "published": "2026年11月23日",
+      "source": "Ladybird公式ブログ、Publickey",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "ChromiumでもWebKitでもない、ゼロから作ったブラウザが試せるようになった",
+          "sub": "Ladybirdが11/23にアルファ版。macOSとLinux向けに配布し、自動更新で改善が届く"
+        },
+        {
+          "layout": "points",
+          "heading": "アルファ版の現状",
+          "points": [
+            "エンジンは独自開発で、他のブラウザのフォークではない",
+            "WebDriverとFirefox DevToolsプロトコルに対応",
+            "動かないサイトがあり、ときどきクラッシュすると公式が明言",
+            "Windows版は計画中だが、時期は示されていない"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "Webサイトを作っている", "then": "自サイトを開き、壊れた点をブラウザ内から報告できる", "tone": "action" },
+            { "when": "普段使いのブラウザにしたい", "then": "セキュリティは現時点で保証なし。重要な操作には使わない", "tone": "warn" },
+            { "when": "セキュリティ研究者", "then": "公式が攻撃と報告を歓迎。SECURITY.mdの窓口から報告する", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "security",
+      "title": "GeoServerに認証なしで乗っ取りにつながる連鎖脆弱性",
+      "published": "2026年11月23日",
+      "source": "GeoServer公式、GitHub Security Advisories",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "GeoServerの5つの弱点をつなぐと、認証なしで遠隔コマンド実行に至る",
+          "sub": "GeoServerが11/23に公開。報道では11/27にCISA KEVへ追加（公式ページでは未確認）"
+        },
+        {
+          "layout": "steps",
+          "heading": "主な連鎖のステップ",
+          "steps": [
+            "サービス名を「x/WFS」にして権限チェックを回避（CVE-2026-129243）",
+            "WFSのXMLインジェクションでファイル読み取り・SSRF（CVE-2026-120705）",
+            "既定の署名鍵「geoserver」で管理者クッキーを偽造（CVE-2026-129245）",
+            "管理者権限でコード実行に至る（CVE-2026-129242）"
+          ]
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "ログイン保持クッキーの鍵",
+          "before": { "label": "修正前", "text": "鍵をデータディレクトリに保存。既定値は geoserver" },
+          "after": { "label": "3.0.2 / 2.28.6 / 2.27.7", "text": "ノードごとにランダム鍵。既存のクッキーは無効化される" },
+          "note": "クラスター構成では GEOSERVER_REMEMBERME_KEY で共通の鍵を設定する"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "GeoServerを公開運用している", "then": "3.0.2 / 2.28.6 / 2.27.7 へ更新する", "tone": "action" },
+            { "when": "すぐ更新できない", "then": "匿名へのWFSを制限し、webフィルターチェーンからrememberme削除", "tone": "warn" },
+            { "when": "侵害が心配", "then": "見覚えのない保存クエリを確認し、管理者パスワードを変更する", "tone": "action" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: MCPサーバー作者は、手順をスキルとして配れないか検討を",
+      "Web: Ladybirdアルファ版で、自サイトの互換性を試してみる",
+      "セキュリティ: GeoServer運用者は3.0.2 / 2.28.6 / 2.27.7への更新を最優先に"
+    ],
+    "closing": "GeoServerを使っている方は、今日中に更新状況の確認を。"
+  }
+}
