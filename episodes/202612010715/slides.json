@@ -1,0 +1,129 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月1日（火）",
+  "subTheme": "インフラ・DevOps",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Anthropic、Messages APIをPythonからRustへ。エージェントに書かせ本番トラフィックで検証",
+      "published": "2026年11月25日",
+      "source": "Anthropic Engineering",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Claudeに書かせ、本番の旧システムを正解にして検証した",
+          "sub": "Anthropicが11/25、Messages APIをPythonからRustへ全面移行した手法を公開"
+        },
+        {
+          "layout": "steps",
+          "heading": "シャドー比較で差分をつぶす",
+          "steps": [
+            "本番トラフィックをPython版とRust版の両方に流す",
+            "顧客データは見ず、差分の形だけの「指紋」を記録",
+            "新しい種類の差分だけをエージェントに割り当てて修正",
+            "人のレビューを通した修正を、本番の流量で再検証"
+          ]
+        },
+        {
+          "layout": "stats",
+          "heading": "移行後の変化（自己申告）",
+          "stats": [
+            { "value": "約70%減", "label": "リクエストあたりCPU" },
+            { "value": "80%超減", "label": "リクエストあたりメモリ" },
+            { "value": "約20%短縮", "label": "最初のトークンまで（中央値）" }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "AIで大規模な書き換えを考えている", "then": "旧システムを正解にした比較の仕組みを先に作る", "tone": "action" },
+            { "when": "テストもAIに移植させる", "then": "弱められた検証が100件超見つかった例あり。監査する", "tone": "warn" },
+            { "when": "数字をそのまま信じたい", "then": "CPU・メモリ等はAnthropicの自己申告の値", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Nuxt 4.7、Nitro v3を試せるように。WebMCPにも実験対応",
+      "published": "2026年11月30日",
+      "source": "Nuxt公式ブログ・Nuxt Changelog",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "nitroパッケージを追加するだけで、Nitro v3を試せる",
+          "sub": "Nuxt 4.7.0が11/23、修正40件のパッチ4.7.1が11/30に公開"
+        },
+        {
+          "layout": "stats",
+          "heading": "Nitro v3でトップページが速く",
+          "stats": [
+            { "value": "926", "label": "以前（req/s）" },
+            { "value": "1,236", "label": "Nitro v3（req/s）" }
+          ]
+        },
+        {
+          "layout": "code",
+          "heading": "WebMCPを有効にする",
+          "caption": "ページがブラウザ内のAIエージェントにツールを提供できる",
+          "code": "export default defineNuxtConfig({\n  experimental: {\n    webmcp: true,\n  },\n})",
+          "note": "関数に @tool のJSDocを付けると登録される。Chromeではフラグつきの初期プレビュー"
+        },
+        {
+          "layout": "impact",
+          "heading": "アップグレード前のチェック",
+          "rows": [
+            { "when": "キャッシュ系のルート設定を使っている", "then": "_payload.json の誤配信の修正あり。更新後にCDNキャッシュを消す", "tone": "action" },
+            { "when": "@nuxt/devtools を使っている", "then": "同梱されなくなった。devDependencies に追加する", "tone": "warn" },
+            { "when": "まず試したい", "then": "npx nuxt upgrade --dedupe", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "infra",
+      "title": "Lambdaのdurable functionsで、隔離されたMicroVMを操れるように",
+      "published": "2026年11月25日",
+      "source": "AWS What's New",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "エージェントが書いたコードを、VM単位で隔離して安全に走らせる",
+          "sub": "AWSが11/25、durable functionsからLambda MicroVMを操作する拡張を開発者プレビューで公開"
+        },
+        {
+          "layout": "points",
+          "heading": "durable function側が面倒を見る",
+          "points": [
+            "1タスクずつ、またはファイルとメモリを共有するセッションで実行",
+            "再試行・進捗保存・トークン更新・後片付けを自動で管理",
+            "1つの関数から複数のMicroVMを並列に操作できる",
+            "SQSとEventBridgeから起動。SDKはTypeScriptとPython"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "CIやスキャナーで信頼できないコードを動かす", "then": "MicroVMでの隔離実行を検証環境で試す", "tone": "info" },
+            { "when": "本番に入れたい", "then": "開発者プレビューのため本番利用は不可とAWSが明記", "tone": "warn" },
+            { "when": "コストを見積もりたい", "then": "拡張の料金は記載なし。MicroVMの料金を確認する", "tone": "info" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: AIに書き換えさせるなら、旧システムを正解にした検証の仕組みを先に",
+      "Web: Nuxt 4.7でNitro v3とWebMCPを先取り。セキュリティ修正もあるので更新を",
+      "インフラ・DevOps: Lambdaがエージェントのコードを隔離実行する方向へ。まずは検証環境で"
+    ],
+    "closing": "AIが書いたものをどう確かめ、どう安全に動かすか。今日はその一日でした。"
+  }
+}
