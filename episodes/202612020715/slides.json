@@ -1,0 +1,139 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月2日（水）",
+  "subTheme": "プログラミング言語",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Amazon、コーディングエージェント向けのオープンウェイトモデル「Ergo」を公開",
+      "published": "2026年12月1日",
+      "source": "Hugging Face モデルカード、VentureBeat",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Amazonが1.1兆パラメータのコーディング向けモデルを、重みごと公開した",
+          "sub": "AWS re:Invent 2026（12/1）で発表。Hugging Faceで重み公開、Bedrockでも即日利用可"
+        },
+        {
+          "layout": "stats",
+          "heading": "モデルの規模",
+          "stats": [
+            { "value": "1.1兆", "label": "総パラメータ" },
+            { "value": "550億", "label": "1トークンで動く分（MoE）" },
+            { "value": "100万", "label": "トークンの文脈長" }
+          ]
+        },
+        {
+          "layout": "stats",
+          "heading": "Bedrockの料金（100万トークンあたり）",
+          "stats": [
+            { "value": "1ドル", "label": "入力" },
+            { "value": "3ドル", "label": "出力" }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "自前のGPUで動かしたい", "then": "MXFP4でも重みだけで626GB。vLLM・SGLangに対応", "tone": "warn" },
+            { "when": "自社サービスに組み込みたい", "then": "独自ライセンス。年間売上2,000万ドル超の提供事業者は別契約", "tone": "action" },
+            { "when": "性能で選びたい", "then": "ベンチは主に発表元の値。テストと検証を回す使い方が推奨", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "ブラウザで本物のLinuxカーネルを動かす「unkernel」0.3、USBやBluetoothに対応",
+      "published": "2026年11月29日",
+      "source": "unkernel GitHub Releases、gihyo.jp",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "ブラウザ内のLinuxが、Web API経由で本物のUSB機器やBluetoothにつながる",
+          "sub": "WebAssembly化したLinuxカーネル「unkernel」が11/29に0.3を公開"
+        },
+        {
+          "layout": "points",
+          "heading": "Web APIとLinuxデバイスの対応",
+          "points": [
+            "Web Serial → シリアルポート /dev/ttyACM0〜3",
+            "WebUSB → USBホスト（FTDI・CP210x・CH341・PL2303対応）",
+            "Web Bluetooth → hci0（コントローラー接続時）",
+            "カメラ → /dev/video0（V4L2）、マイク入力にも対応"
+          ]
+        },
+        {
+          "layout": "code",
+          "heading": "試し方は3通り",
+          "caption": "ブラウザ・ターミナル・SDKのどれからでも起動できる",
+          "code": "# ブラウザ: unkernel.dev を開く\n\n# ターミナルでAlpineを起動\nnpx unkernel\n\n# Node・ブラウザ用SDK\nnpm install unkernel",
+          "note": "JSPI対応ブラウザが必要（Chrome/Edge 137以降、Firefox 153以降、Safari 27以降）"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "マイコンやシリアル機器を扱う教材を作りたい", "then": "インストール不要のLinux環境から実機にアクセスできる", "tone": "info" },
+            { "when": "サーバーを動かして外から使いたい", "then": "外部からの接続は受けられない。vm.fetch()などを使う", "tone": "warn" },
+            { "when": "重い処理を動かしたい", "then": "CPUは1つでネイティブより遅い。用途を選ぶ", "tone": "warn" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "language",
+      "title": "Kotlin 2.5.0-RC2公開、companionブロックや値で比較するvalueクラスを試せる",
+      "published": "2026年11月25日",
+      "source": "Kotlin公式ドキュメント",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Kotlin 2.5のリリース候補で、静的メンバーと値クラスの新しい書き方を試せる",
+          "sub": "JetBrainsが11/25にKotlin 2.5.0-RC2を公開。正式版は2026年12月予定"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "静的メンバーの書き方が短くなる",
+          "before": {
+            "label": "Kotlin 2.4まで（説明用の例）",
+            "code": "class Vector(val x: Double, val y: Double) {\n  companion object {\n    @JvmStatic\n    val Zero = Vector(0.0, 0.0)\n  }\n}"
+          },
+          "after": {
+            "label": "2.5.0-RC2（実験的）",
+            "code": "class Vector(val x: Double, val y: Double) {\n  companion {\n    val Zero: Vector\n      get() = Vector(0.0, 0.0)\n  }\n}"
+          },
+          "note": "-Xcompanion-blocks-and-extensions で有効化。JVMでは静的メンバーになる"
+        },
+        {
+          "layout": "code",
+          "heading": "値で比較する「完全なvalueクラス」",
+          "caption": "参照ではなくプロパティの値で比較。equals・hashCodeを自動生成",
+          "code": "value class Complex(\n  val real: Double,\n  val imaginary: Double\n)",
+          "note": "-Xfull-value-classes で有効化（実験的）。copy関数は生成されない"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "古いJDKでビルドしている", "then": "JDK 17未満でコンパイラ実行時にエラー。JDKを更新する", "tone": "action" },
+            { "when": "Kotlin MultiplatformでiOS向けに出している", "then": "SwiftエクスポートがBetaに。新DSL export { swift {} } へ", "tone": "info" },
+            { "when": "まず試したい", "then": "ビルドスクリプトで version \"2.5.0-RC2\" を指定", "tone": "info" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: AmazonのErgoは重み公開の大型モデル。独自ライセンスとベンチの出どころを確認",
+      "Web: unkernel 0.3でブラウザ内LinuxがWeb Serial・WebUSB・Web Bluetoothにつながる",
+      "プログラミング言語: Kotlin 2.5.0-RC2を試す前に、ビルド環境がJDK 17以上か確認"
+    ],
+    "closing": "それでは、今日も良い一日をお過ごしください。"
+  }
+}
