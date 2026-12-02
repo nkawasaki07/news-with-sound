@@ -1,0 +1,181 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月3日（木）",
+  "subTheme": "モバイル・デスクトップ",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Claude Managed AgentsがAmazon Bedrockでプレビュー開始",
+      "published": "2026年12月1日",
+      "source": "DEV Community、The Register",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Claudeのマネージドエージェントを、自分のAWSアカウントの中で動かせる",
+          "sub": "AWSがre:Invent 2026で、Claude Managed AgentsのBedrock版プレビューを発表"
+        },
+        {
+          "layout": "points",
+          "heading": "何がどこで動くか",
+          "points": [
+            "エージェントループとセッション履歴はAWSが運用する",
+            "bash・ファイル編集などのツールは自分のAWSアカウント内で実行",
+            "MCPサーバーはAgentCore Gateway経由のみ",
+            "対応は東京を含む14リージョン。プレビュー中はサービス自体の追加料金なし"
+          ]
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "Anthropic版との違いは認証と入口",
+          "before": {
+            "label": "Anthropic版",
+            "text": "Anthropic APIキーで認証。素のモデル名を指定"
+          },
+          "after": {
+            "label": "Bedrock版",
+            "text": "IAMロールの資格情報でSigV4署名。推論プロファイルIDを指定"
+          },
+          "note": "エンドポイントは bedrock.<region>.amazonaws.com/anthropic/v1"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "IAMユーザーやルートの資格情報で試す",
+              "then": "403エラーになる。IAMロールを用意する",
+              "tone": "action"
+            },
+            {
+              "when": "Web検索・Files API・Skills APIを使う設計",
+              "then": "プレビュー時点では未対応（記事筆者の調査）",
+              "tone": "warn"
+            },
+            {
+              "when": "定時実行したい",
+              "then": "組み込みの定時実行はない。EventBridge Schedulerで代替",
+              "tone": "info"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Vite 8.4、開発サーバーに許可リスト方式のファイル配信チェック",
+      "published": "2026年11月26日",
+      "source": "Vite公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "開発サーバーが配る範囲を、辿れるファイルだけに絞れるようになった",
+          "sub": "Vite 8.4（11/26）。許可リスト方式は今はオプトインで、次のメジャーで既定の予定"
+        },
+        {
+          "layout": "code",
+          "heading": "許可リスト方式にオプトインする",
+          "caption": "エントリーポイントから辿れるファイルだけを配信する",
+          "code": "// vite.config.ts\nexport default {\n  server: {\n    fs: {\n      strict: 'extended',\n      allow: [],\n    },\n  },\n}",
+          "note": "CSSの url() で参照したファイルも許可リストに入る"
+        },
+        {
+          "layout": "code",
+          "heading": "Wasmをソースフェーズで読み込む",
+          "caption": "WebAssembly.Module をそのまま受け取れる",
+          "code": "import source mod from './mod.wasm'\n\nconst instance =\n  await WebAssembly.instantiate(mod, {\n    './imports.js': { someFunc: () => {} },\n  })",
+          "note": "公式ブログの記述例（行を折り返し）。型対応はTypeScript 7.1で予定"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "import以外でアセットを参照するプラグインを作っている",
+              "then": "this.environment.addSafeModule で許可リストに登録する",
+              "tone": "action"
+            },
+            {
+              "when": "同じプロジェクトで開発サーバーを2つ起動している",
+              "then": "エラーで終了する。必要なら --bypass-lock を付ける",
+              "tone": "warn"
+            },
+            {
+              "when": "まず試したい",
+              "then": "strict: 'extended' と allow: [] で動作を確認しておく",
+              "tone": "info"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "mobile",
+      "title": "Capacitor 9が正式リリース",
+      "published": "2026年11月30日",
+      "source": "Ionic Blog",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Capacitor 9は、iOSがSwiftUIとSPMへ、AndroidはR8既定有効へ",
+          "sub": "Web技術でモバイルアプリを作るCapacitorの新メジャー版。Ionicが11/30に一般提供を発表"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "既定値が変わるところ",
+          "before": {
+            "label": "Capacitor 8",
+            "text": "iOSの入口はAppDelegate。XCFrameworkでも配布。セーフエリアはCSS変数を注入"
+          },
+          "after": {
+            "label": "Capacitor 9",
+            "text": "iOSの入口はSwiftUI。配布はSPMのみ。セーフエリアはネイティブ処理"
+          },
+          "note": "AndroidのリリースビルドではR8（縮小・難読化）が既定で有効になる"
+        },
+        {
+          "layout": "steps",
+          "heading": "移行の手順",
+          "steps": [
+            "Node 24以上を用意する",
+            "npm i -D @capacitor/cli@latest で最新CLIを入れる",
+            "npx cap migrate で多くの変更を自動適用する",
+            "リリースビルドを作って動作を確認する"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "CSS変数 --safe-area-inset-* に頼っている",
+              "then": "env(safe-area-inset-*) に置き換えるか insetsHandling を 'css' に",
+              "tone": "action"
+            },
+            {
+              "when": "プラグインをCocoaPodsで配布している",
+              "then": "CocoaPods trunkは12月2日に読み取り専用の見込み。SPMへ移行",
+              "tone": "warn"
+            },
+            {
+              "when": "折りたたみ端末に対応したい",
+              "then": "新APIはCapacitor 9.1で提供予定",
+              "tone": "info"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Claude Managed AgentsのBedrock版はIAMロール認証。未対応機能を確認してから試す",
+      "Web: Vite 8.4の許可リスト方式は今はオプトイン。次のメジャーで既定になる前に試す",
+      "モバイル・デスクトップ: Capacitor 9はSwiftUI・SPM・R8既定有効。リリースビルドで必ずテスト"
+    ],
+    "closing": "プレビューや既定値の変更は、導入前に注意点を確認しておきましょう"
+  }
+}
