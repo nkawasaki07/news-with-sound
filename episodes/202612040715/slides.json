@@ -1,0 +1,191 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月4日（金）",
+  "subTheme": "セキュリティ",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Google、リアルタイム音声モデルGemini 4 Liveを公開",
+      "published": "2026年12月2日",
+      "source": "Google公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "話しかけてから0.39秒で返事が来る音声AIが、APIで試せるようになった",
+          "sub": "Googleが12/2、Gemini 4 LiveとGemini 4 Live Translateを発表。AI StudioとLive APIでプレビュー"
+        },
+        {
+          "layout": "stats",
+          "heading": "最初の音声が返るまで",
+          "stats": [
+            {
+              "value": "1秒超",
+              "label": "Gemini 3.8 Live"
+            },
+            {
+              "value": "0.39秒",
+              "label": "Gemini 4 Live"
+            }
+          ]
+        },
+        {
+          "layout": "points",
+          "heading": "開発者向けの新機能",
+          "points": [
+            "70以上の言語に対応。Live Translateの訳し始めは2秒未満に",
+            "プリセット音声は2,000以上",
+            "カメラや画面の変化でモデルから話しかけるプロアクティブビデオ（プレビュー）",
+            "出力音声にはすべてSynthIDの透かしが入る"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "音声エージェントを作っている",
+              "then": "AI StudioとGemini Live APIのプレビューで応答速度を試せる",
+              "tone": "action"
+            },
+            {
+              "when": "性能で選びたい",
+              "then": "Tau Voice v2で79.6%はGoogleの発表値",
+              "tone": "warn"
+            },
+            {
+              "when": "コストを見積もりたい",
+              "then": "料金とモデルIDは公式ブログに記載なし。API資料で確認する",
+              "tone": "info"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Node.js 26.14.0、一時ファイルを安全に作るfs.mkstempを追加",
+      "published": "2026年11月30日",
+      "source": "Node.js公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "一時ファイルの作成とオープンが、1回の呼び出しで済むようになった",
+          "sub": "11/30公開のLTS版Node.js 26.14.0で、fs.mkstemp()が追加（実験的）"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "再試行ループが不要に",
+          "before": {
+            "label": "これまで（説明用の例）",
+            "code": "// ランダム名を作って排他オープン\n// 衝突したら名前を変えて再試行\nconst fd = fs.openSync(name, 'wx');"
+          },
+          "after": {
+            "label": "26.14.0から",
+            "code": "import { mkstemp } from 'node:fs/promises';\n\nconst { path, handle } =\n  await mkstemp('/tmp/upload-');\nawait handle.writeFile('hello');\nawait handle.close();"
+          },
+          "note": "接頭辞の後ろにランダムな6文字が付く。同期版は { path, fd } を返す"
+        },
+        {
+          "layout": "points",
+          "heading": "そのほかの追加",
+          "points": [
+            "子プロセスのタイムアウトを判定する subprocess.timedOut",
+            "テストランナーに mockReturnValue と Promise用ヘルパー",
+            "zlibに crc32c、AbortSignal の高速化",
+            "同日に Node.js 24.23.0（LTS）も公開"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "一時ファイルを自前で作っている",
+              "then": "mkstemp に置き換えると名前の衝突と隙を気にしなくてよい",
+              "tone": "info"
+            },
+            {
+              "when": "本番コードで使いたい",
+              "then": "まだ実験的な機能。仕様変更の可能性に注意",
+              "tone": "warn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "security",
+      "title": "TeamCityに認証不要でビルドエージェントになりすませる脆弱性",
+      "published": "2026年12月3日",
+      "source": "Help Net Security",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "TeamCityに届くだけで、ログインなしにビルドエージェントへなりすませる",
+          "sub": "JetBrainsが12/2、TeamCity On-PremisesのCVE-2026-136858を修正。悪用は未確認（JetBrains）"
+        },
+        {
+          "layout": "points",
+          "heading": "なりすましで起きうること",
+          "points": [
+            "ビルドの横取りと、認証情報や秘密情報の漏えい",
+            "ビルド結果の偽装",
+            "改ざんした成果物の公開によるサプライチェーン攻撃"
+          ]
+        },
+        {
+          "layout": "timeline",
+          "heading": "TeamCityの重大な脆弱性",
+          "events": [
+            {
+              "when": "2026年7月",
+              "what": "CVE-2026-63077を修正。約1週間でKEV追加"
+            },
+            {
+              "when": "11月24日",
+              "what": "Jiawei Guo氏が今回の脆弱性を報告"
+            },
+            {
+              "when": "12月2日",
+              "what": "CVE-2026-136858を修正版とともに公開",
+              "current": true
+            }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "あなたの対応は？",
+          "rows": [
+            {
+              "when": "TeamCityを自社で運用している",
+              "then": "2026.1.7・2026.2.3・2026.3のいずれかへ更新",
+              "tone": "action"
+            },
+            {
+              "when": "すぐ再起動できない",
+              "then": "パッチプラグイン（2021.2以降）を適用し、/app/agentsをエージェントのIPに制限",
+              "tone": "action"
+            },
+            {
+              "when": "侵害を確認したい",
+              "then": "teamcity-server.logで別の認証トークンを示した記録を探す（空は正常）",
+              "tone": "warn"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Gemini 4 Liveは最初の音声まで0.39秒。Live APIのプレビューで試せる",
+      "Web: Node.js 26.14.0のfs.mkstemp()で一時ファイルの自前ループが不要に。ただし実験的",
+      "セキュリティ: TeamCityを自社運用しているなら、修正版への更新かパッチプラグインを今すぐ"
+    ],
+    "closing": "TeamCityを運用している方は、今日のうちにバージョン確認を。良い週末を。"
+  }
+}
