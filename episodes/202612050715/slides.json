@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月5日（土）",
+  "subTheme": "インフラ・DevOps",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "MiniMax、M4をAPIで公開（総2.74T・100万トークン、重みは後日）",
+      "published": "2026年12月3日",
+      "source": "MiniMax公式発表、DEV Community",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "MiniMaxの新モデルM4が、まずAPIだけで使えるようになった",
+          "sub": "MiniMaxが12/3に公開。重みは「近日公開」で、まだ出ていない"
+        },
+        {
+          "layout": "stats",
+          "heading": "モデルの規模と料金（公式値）",
+          "stats": [
+            { "value": "2.74T", "label": "総パラメータ（MoE）" },
+            { "value": "100万", "label": "トークンの文脈長" },
+            { "value": "$0.80", "label": "入力100万トークンあたり" }
+          ]
+        },
+        {
+          "layout": "code",
+          "heading": "Anthropic互換APIでそのまま呼べる",
+          "caption": "Python SDKのbase_urlを差し替えるだけ",
+          "code": "BASE = \"https://api.minimax.io/anthropic\"\nclient = Anthropic(base_url=BASE)\nclient.messages.create(\n  model=\"MiniMax-M4\",\n  max_tokens=1024,\n  messages=[{\"role\": \"user\",\n             \"content\": \"hello\"}])",
+          "note": "説明用の例。OpenAI互換は api.minimax.io/v1 を使う"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "コストを抑えたい", "then": "思考は常時オンでeffortの既定はmax。必要に応じてlow等を指定", "tone": "warn" },
+            { "when": "自前のGPUで動かしたい", "then": "重みは未公開。公開を待つ必要がある", "tone": "info" },
+            { "when": "性能で選びたい", "then": "公開ベンチは確認できず、速度の主張は自社発表", "tone": "warn" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "TypeScript 7.1 RC公開、型チェック最大2.2倍・メモリ最大49.2%削減",
+      "published": "2026年12月4日",
+      "source": "TypeScript公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "TypeScript 7.1 RCで、大きなプロジェクトの型チェックがさらに速くなった",
+          "sub": "Microsoftが12/4に公開。正式版は約2週間後の予定"
+        },
+        {
+          "layout": "stats",
+          "heading": "mui-docsの型チェック時間（公式計測）",
+          "stats": [
+            { "value": "19.1秒", "label": "TypeScript 7" },
+            { "value": "8.77秒", "label": "7.1 RC" }
+          ]
+        },
+        {
+          "layout": "code",
+          "heading": "import attributesごとに型を宣言できる",
+          "caption": "type: \"css\" で読み込んだものを CSSStyleSheet として扱う",
+          "code": "declare module \"*\" with { type: \"css\" } {\n  const content: CSSStyleSheet;\n  export default content;\n}",
+          "note": "属性を付けずにimportするとエラー。宣言は利用者のプロジェクト側に置く"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "まず試したい", "then": "npm install -D typescript@rc", "tone": "info" },
+            { "when": "分配条件型を多用している", "then": "型パラメータのチェックが厳格化。新しいエラーが出ないか確認", "tone": "action" },
+            { "when": "Vue・Svelte・Astroを使う", "then": "Content mappersで単一ファイル形式の型チェック精度が上がる見込み", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "infra",
+      "title": "Aurora PostgreSQLのデータベースブランチングがプレビュー公開",
+      "published": "2026年12月2日",
+      "source": "AWS What's New、クラスメソッド DevelopersIO",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "本番DBのコピーを数分で作り、マイグレーションを安全に試せる",
+          "sub": "AWSが12/2、Aurora PostgreSQL 17以降向けにプレビュー公開"
+        },
+        {
+          "layout": "steps",
+          "heading": "ブランチを使ったマイグレーションの流れ",
+          "steps": [
+            "親クラスターからブランチを作成（ACUとTTLを指定）",
+            "ブランチ上でALTERやUPDATEを実行し、結果を確認",
+            "確認済みのSQLを親クラスターで流し直す（マージ機能はない）",
+            "TTLが切れるとAuroraがブランチを自動削除"
+          ]
+        },
+        {
+          "layout": "stats",
+          "heading": "DevelopersIOの検証結果",
+          "stats": [
+            { "value": "約1分半", "label": "ブランチ作成" },
+            { "value": "約21秒", "label": "0 ACUからの再開" },
+            { "value": "50本", "label": "クラスターあたりの上限" }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "東京リージョンで使いたい", "then": "プレビューはオハイオ・フランクフルト・ムンバイのみ", "tone": "warn" },
+            { "when": "Data API有効やaws/rdsキーのクラスター", "then": "ブランチを作れない（DevelopersIOの検証）", "tone": "action" },
+            { "when": "料金が気になる", "then": "ブランチ自体は無料。コンピュートと変更データ量に課金", "tone": "info" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: MiniMax M4はAPI先行。思考常時オンなのでeffort指定でコストを調整",
+      "Web: TypeScript 7.1 RCを試し、分配条件型の厳格化だけ事前に確認",
+      "インフラ・DevOps: Auroraのブランチでマイグレーションをリハーサル。東京は未対応"
+    ],
+    "closing": "週末はTypeScript 7.1 RCを手元のプロジェクトで試してみましょう"
+  }
+}
