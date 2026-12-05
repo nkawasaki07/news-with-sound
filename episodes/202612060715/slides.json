@@ -1,0 +1,114 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月6日（日）",
+  "subTheme": "プログラミング言語",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Gemini API、会話の途中でシステム指示とツールを差し替え可能に",
+      "published": "2026年12月3日",
+      "source": "Google公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "会話をやり直さずに、途中でルールとツールを変えられる",
+          "sub": "Googleが12/3、Interactions APIの system_input をプレビュー公開。全Gemini 4モデルが対象"
+        },
+        {
+          "layout": "code",
+          "heading": "user_input の直前に1つ挟む",
+          "caption": "過去のターンはそのままなので、キャッシュが効く",
+          "code": "input=[\n  {\"type\": \"system_input\",\n   \"content\": [{\"type\": \"text\",\n     \"text\": \"本番デプロイ凍結中\"}]},\n  {\"type\": \"user_input\", ...},\n]",
+          "note": "公式例の構造をもとにした説明用の例。ツールは added_tools / removed_tools で入れ替え"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "長時間動くエージェントを作っている", "then": "権限や制限の変化を system_input で後から伝えられる", "tone": "info" },
+            { "when": "MCPサーバーのツールを入れ替えたい", "then": "非対応。入れ替えできるのは関数ツールのみ", "tone": "warn" },
+            { "when": "書き込み系ツールを後から追加する", "then": "関数実行前の権限チェックはアプリ側で必ず行う", "tone": "action" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Next.js 16.5、Goで書くAPIルート「route.go」を実験的に導入",
+      "published": "2026年12月2日",
+      "source": "Next.js公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Next.jsのアプリの中に、GoでAPIルートを書けるようになった",
+          "sub": "Vercelが12/2、Next.js 16.5で route.go を実験的に導入。Go 1.24以降が必要"
+        },
+        {
+          "layout": "code",
+          "heading": "route.ts と同じ規約で書ける",
+          "caption": "app/api/hello/route.go（公式例を簡略化した説明用の例）",
+          "code": "package route\n\nimport \"net/http\"\n\nfunc GET(w http.ResponseWriter,\n  r *http.Request) {\n  w.Write([]byte(\"Hello from Go!\"))\n}",
+          "note": "公式例はJSONを返す。next.config.ts で experimental.goRoutes を true に"
+        },
+        {
+          "layout": "stats",
+          "heading": "200リクエストのCPU時間（発表元の値）",
+          "stats": [
+            { "value": "23.412s", "label": "route.ts" },
+            { "value": "4.546s", "label": "route.go" }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "重いAPIを別サービスに切り出している", "then": "同じアプリ内の route.go で置き換えを検討できる", "tone": "info" },
+            { "when": "Webpackでビルドしている", "then": "非対応。Turbopackが必須", "tone": "warn" },
+            { "when": "ISRや静的書き出しが必要なルート", "then": "Goルートは常に動的実行。対象外のまま route.ts で", "tone": "warn" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "language",
+      "title": "Kotlin 2.5.0正式リリース、Kotlin/Wasmが安定版に",
+      "published": "2026年12月2日",
+      "source": "Kotlin公式ドキュメント",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Kotlin/Wasmが、本番で使える安定版になった",
+          "sub": "JetBrainsが12/2にKotlin 2.5.0を正式リリース。Java 28のバイトコードにも対応"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "2.5.0で変わったこと",
+          "before": { "label": "2.4まで", "text": "Kotlin/Wasmは実験的。JDK 8上でもコンパイラが動作" },
+          "after": { "label": "2.5.0から", "text": "Kotlin/WasmはStable。JDK 8上ではコンパイルエラー" },
+          "note": "JS相互運用や @WasmImport / @WasmExport は、まだ安定版の対象外"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "CIでJDK 8を使っている", "then": "JDK 17への更新を。回避フラグは2.5.20で削除予定", "tone": "action" },
+            { "when": "Kotlin/Wasmを試していた", "then": "オプトイン不要に。JS相互運用部分は変更に注意", "tone": "info" },
+            { "when": "Androidで使っている", "then": "AGPは8.8.2以上。AGP 9.0以降の組み込みKotlinへ移行推奨", "tone": "warn" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Gemini APIは system_input で会話途中にルール変更。キャッシュは維持",
+      "Web: Next.js 16.5の route.go で重いAPIだけGoに。ただし実験的機能",
+      "プログラミング言語: Kotlin 2.5.0でKotlin/WasmがStable。JDK 8環境は更新を"
+    ],
+    "closing": "Next.jsのGoルートは、制限事項を確かめてから試しましょう。"
+  }
+}
