@@ -1,0 +1,192 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月8日（火）",
+  "subTheme": "インフラ・DevOps",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Ai2、ブラウザを操作するオープンなWebエージェント「MolmoWeb 2」を公開",
+      "published": "2026年12月2日",
+      "source": "Let's Data Science、nocode.mba AI Release Tracker",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "画面を見てブラウザを操作するエージェントを、学習コードごと手に入れられる",
+          "sub": "Ai2が12/2にMolmoWeb 2を公開。重み・学習データ・学習コードをまとめて公開"
+        },
+        {
+          "layout": "stats",
+          "heading": "27Bの成績（Online-Mind2Web）",
+          "stats": [
+            {
+              "value": "64.8%",
+              "label": "教師あり学習のあと"
+            },
+            {
+              "value": "75.3%",
+              "label": "強化学習のあと"
+            }
+          ]
+        },
+        {
+          "layout": "steps",
+          "heading": "1ステップの動き",
+          "steps": [
+            "タスク・直近30ステップの履歴・現在のスクリーンショットを受け取る",
+            "考えを書き出す",
+            "computer_useツールを1回呼び出して、クリックや入力を実行する"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "手元で動かしたい",
+              "then": "GPUマシンとvLLMが必要。同梱のチャットテンプレートを使う",
+              "tone": "warn"
+            },
+            {
+              "when": "サイズで選びたい",
+              "then": "4B・9B・27Bの3種類。4Bでも強化学習後60.3%",
+              "tone": "info"
+            },
+            {
+              "when": "他のエージェントと比べたい",
+              "then": "スコアはAi2自身の評価。審査役や環境の条件をそろえて比べる",
+              "tone": "warn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Storybook 11が登場、コーディングエージェント向けの公式スキルを搭載",
+      "published": "2026年12月1日",
+      "source": "Storybook公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Storybookが、コーディングエージェントにUIの作法を教える道具になった",
+          "sub": "Storybook 11（12/1）。Claude Code・Codex向けの公式スキルとヘッドレスCLIを搭載"
+        },
+        {
+          "layout": "points",
+          "heading": "4つの公式スキル",
+          "points": [
+            "component-docs: コンポーネントの使い方を調べる",
+            "write-stories: ストーリーを書く",
+            "test-stories: ストーリーをテストする",
+            "ui-review: 変更されたUIをレビューする"
+          ]
+        },
+        {
+          "layout": "code",
+          "heading": "CSF 4はファクトリー関数で書く",
+          "caption": "preview.meta() と meta.story() で、型がつながる",
+          "code": "import preview from '../.storybook/preview';\nimport { Button } from './Button';\n\nconst meta = preview.meta({\n  component: Button,\n});\n\nexport const Primary = meta.story({\n  args: { primary: true },\n});",
+          "note": "公式の記述をもとにした説明用の例。移行は npx storybook automigrate csf-factories"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "Storybook 10を使っている",
+              "then": "npx storybook@latest upgrade。破壊的変更の多くは自動移行される",
+              "tone": "action"
+            },
+            {
+              "when": "エージェントにUIを書かせている",
+              "then": "公式スキルを入れると既存コンポーネントの再利用を促せる",
+              "tone": "info"
+            },
+            {
+              "when": "数字で判断したい",
+              "then": "29%小型化・最大19倍高速は発表元の値",
+              "tone": "warn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "infra",
+      "title": "Docker Desktopの自社製仮想化基盤「Docker VMM」が正式版に",
+      "published": "2026年12月1日",
+      "source": "Docker公式ブログ、窓の杜",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Docker Desktopの裏側の仮想マシンが、Docker製の基盤に置き換えられる",
+          "sub": "Docker Desktop 4.101でDocker VMMが一般提供。Windows（x86系）・macOS・Linuxに対応"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "OSごとの基盤が1つにそろう",
+          "before": {
+            "label": "これまで",
+            "text": "Windows: WSL 2 / Hyper-V\nmacOS: Appleの仮想化フレームワーク\nLinux: QEMU"
+          },
+          "after": {
+            "label": "Docker VMM",
+            "text": "3つのOSで共通の基盤\n使い終わったメモリはホストへ返却\n従来の基盤も引き続き選べる"
+          },
+          "note": "新規インストールの既定へ段階的に切り替わる"
+        },
+        {
+          "layout": "stats",
+          "heading": "起動直後のコード検索（Docker計測）",
+          "stats": [
+            {
+              "value": "19.5倍",
+              "label": "WSL 2比"
+            },
+            {
+              "value": "7.0倍",
+              "label": "Hyper-V比"
+            },
+            {
+              "value": "2.6倍",
+              "label": "Mac"
+            }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "すでにDocker Desktopを使っている",
+              "then": "自動では変わらない。設定のVirtual Machine Optionsで選ぶ",
+              "tone": "action"
+            },
+            {
+              "when": "Windowsでバインドマウントが遅い",
+              "then": "試す価値あり。ただし数値はDocker自身の計測",
+              "tone": "info"
+            },
+            {
+              "when": "組織で設定を管理している",
+              "then": "Settings ManagementでVMMを指定できる",
+              "tone": "info"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: MolmoWeb 2は学習コードまで公開。ベンチはAi2自身の評価と心得る",
+      "Web: Storybook 11はエージェント対応へ。upgradeとCSF 4の自動移行から試す",
+      "インフラ・DevOps: Docker VMMが正式版に。既存環境は設定から自分で切り替える"
+    ],
+    "closing": "3本とも速さの数字は発表元の計測。まずは手元の小さなプロジェクトで確かめよう"
+  }
+}
