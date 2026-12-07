@@ -1,0 +1,131 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月7日（月）",
+  "subTheme": "セキュリティ",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Alibaba、Qwen4初のオープンウェイト「Qwen4-35B-A3B」をApache 2.0で公開",
+      "published": "2026年12月4日",
+      "source": "Hugging Faceブログ、Qwen公式モデルカード",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Qwen4の重みが初めて公開された。Apache 2.0で自前運用できる",
+          "sub": "AlibabaのQwenチームが12/4、Qwen4-35B-A3BをHugging Faceで公開"
+        },
+        {
+          "layout": "stats",
+          "heading": "モデルの規模",
+          "stats": [
+            { "value": "35B", "label": "総パラメータ（MoE）" },
+            { "value": "3B", "label": "1トークンで動く分" },
+            { "value": "約100万", "label": "トークンの文脈長" }
+          ]
+        },
+        {
+          "layout": "code",
+          "heading": "vLLMならコマンド1行で起動",
+          "caption": "OpenAI互換APIがポート8000で立ち上がる",
+          "code": "pip install vllm\nvllm serve \"Qwen/Qwen4-35B-A3B\"",
+          "note": "思考の深さは reasoning_effort（xhigh / high / low / off、既定high）"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "画像や動画も扱うエージェントを手元で作りたい", "then": "テキスト・画像・動画入力に対応。transformersやllama.cppで初日から動く", "tone": "info" },
+            { "when": "性能で採用を決めたい", "then": "ベンチは主にQwen側・コミュニティの測定値。自分の用途で確認する", "tone": "warn" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "SvelteKitのCloudflareアダプター9.0でPages対応終了、公式Bunアダプターも登場",
+      "published": "2026年12月1日",
+      "source": "Svelte公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "SvelteKitのCloudflareアダプターはWorkers専用になった",
+          "sub": "adapter-cloudflare 9.0でPages対応を削除。Svelte公式ブログが12/1のまとめで紹介"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "adapter-autoのビルド先が変わる",
+          "before": { "label": "9.0より前", "text": "Cloudflare Pages向けにビルド" },
+          "after": { "label": "adapter-auto 9.0", "text": "Cloudflare Workers向けにビルド" },
+          "note": "fallbackオプションは削除され、assets.not_found_handlingへ移行"
+        },
+        {
+          "layout": "points",
+          "heading": "ほかの新顔と改善",
+          "points": [
+            "単体Bunサーバーを出力する公式adapter-bun 1.0が登場",
+            "SvelteKit 3.1でCSPのreport-sha256などに対応",
+            "sv add devtoolsでDevToolsを公式アドオンとして追加できる"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "Cloudflare PagesでSvelteKitを運用中", "then": "9.0へ上げる前にWorkersへの移行計画を立てる", "tone": "action" },
+            { "when": "paths.assetsを設定している", "then": "9.0ではエラーになる。設定の見直しが必要", "tone": "warn" },
+            { "when": "Bunでホストしたい", "then": "公式adapter-bun 1.0が使える", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "security",
+      "title": "Movable Typeに認証不要のOSコマンドインジェクション（CVE-2026-125615）、悪用を確認",
+      "published": "2026年12月1日",
+      "source": "JPCERT/CC、窓の杜",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Movable Typeがログインなしで乗っ取られうる。攻撃はすでに発生",
+          "sub": "インストール用のmt-wizard.cgiに脆弱性。JPCERT/CCが12/1に注意喚起"
+        },
+        {
+          "layout": "stats",
+          "heading": "深刻度（JVN#73624238）",
+          "stats": [
+            { "value": "9.8", "label": "CVSS 3.0" },
+            { "value": "9.3", "label": "CVSS 4.0" }
+          ]
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "更新先のバージョン",
+          "before": { "label": "影響あり", "text": "本体 9.3.1 / 9.0.11 / 8.8.7 以前\nPremium 9.3.1 / 9.0.11 / 2.19 以前" },
+          "after": { "label": "修正版", "text": "本体 9.3.2 / 9.0.12 / 8.8.8\nPremium 9.3.2 / 9.0.12 / 2.20" },
+          "note": "Movable Type Cloudは12/1のメンテナンスで修正済み"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "Movable Typeのサイトを運用している", "then": "今日中に修正版へ。DBを退避し別ディレクトリへ新規設置", "tone": "action" },
+            { "when": "すぐに更新できない", "then": "mt-wizard.cgiを削除し、ログで不審なリクエストを確認", "tone": "action" },
+            { "when": "サポート終了版（3.3以降）を使用中", "then": "修正版はない。サポート中の版へ移行が必要", "tone": "warn" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Qwen4初のオープンウェイトがApache 2.0で登場。ベンチは自分の用途で確認を",
+      "Web: SvelteKitのCloudflareアダプター9.0はWorkers専用。Pages運用中なら移行計画を",
+      "セキュリティ: Movable Typeの緊急脆弱性は悪用中。更新かmt-wizard.cgiの削除を"
+    ],
+    "closing": "Movable Typeのサイトをお持ちの方は、今日中の対応を。"
+  }
+}
