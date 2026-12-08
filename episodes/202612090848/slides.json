@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月9日（水）",
+  "subTheme": "プログラミング言語",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Ai2、3D空間を理解するオープンモデル「Molmo 3」をApache 2.0で公開",
+      "published": "2026年12月3日",
+      "source": "Ai2発表、OrcaRouter Blog、Let's Data Science",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "距離や面の向きまでわかる画像モデルを、Apache 2.0で自前運用できる",
+          "sub": "Ai2が12/3、ビジョン言語モデルMolmo 3の4B版と8B版の重みを公開"
+        },
+        {
+          "layout": "stats",
+          "heading": "手元のGPUで動かせるサイズ",
+          "stats": [
+            { "value": "約16GB", "label": "4B版のGPUメモリ目安" },
+            { "value": "約24GB", "label": "8B版のGPUメモリ目安" }
+          ]
+        },
+        {
+          "layout": "points",
+          "heading": "できるようになった空間理解",
+          "points": [
+            "写真に写った物までの距離と、面の向きを推定する",
+            "別の角度から撮った写真どうしで、同じ点を見つける",
+            "物の位置を点・マスク・3Dバウンディングボックスで返す"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "すぐ試したい", "then": "Transformers 5.2以降か、Ai2製のvLLMプラグインで動かす", "tone": "action" },
+            { "when": "性能で選びたい", "then": "Depth-Evalなどのスコアは発表元Ai2の自社測定", "tone": "warn" },
+            { "when": "自分で再学習したい", "then": "学習コードと学習データは公開予定で、現時点では未公開", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Laravel、Go版フレームワーク「Laravel Go」のベータを公開",
+      "published": "2026年12月3日",
+      "source": "gihyo.jp",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Laravelの書き心地のまま、Goで型安全なWebアプリを作れる",
+          "sub": "Laravelが12/2にGo版をベータ公開。前日の12/1にはRust版も公開"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "検証ルールのミスに気づくタイミング",
+          "before": { "label": "PHP版Laravel", "text": "存在しない項目を指定しても、実行して初めて発覚する" },
+          "after": { "label": "Laravel Go", "text": "存在しない構造体フィールドの指定は、コンパイルエラーになる" },
+          "note": "フォーム検証ルールをコンパイル時に検査する"
+        },
+        {
+          "layout": "points",
+          "heading": "PHP版と同じ機能を、Goの流儀で",
+          "points": [
+            "ルーティング・認証・DB操作・ジョブキューを標準搭載",
+            "Go標準のnet/httpにハンドラーを登録して動作する",
+            "InertiaでReact・Vue・SvelteとJSON APIなしで接続",
+            "人の承認待ちで止まり、再起動後に再開できるワークフロー"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "試してみたい", "then": "Go 1.27以降、Git、フロントエンド用のNode.jsを用意する", "tone": "action" },
+            { "when": "速度で選びたい", "then": "PHP版の約10倍は公式ブログの主張で、発表元の値", "tone": "warn" },
+            { "when": "本番で使いたい", "then": "まだベータ版。ライセンスはMIT", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "language",
+      "title": "JDK 28が機能凍結、値オブジェクトがプレビュー入り",
+      "published": "2026年12月7日",
+      "source": "InfoQ、HappyCoders.eu",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Javaの == が「値の比較」になる値オブジェクトが、JDK 28でプレビュー入り",
+          "sub": "JDK 28が12/3にランプダウン・フェーズ1（機能凍結）へ。収録機能が確定した"
+        },
+        {
+          "layout": "code",
+          "heading": "valueを付けると == が値の比較に",
+          "caption": "JEP 401 値オブジェクト（プレビュー）",
+          "code": "value record Point(int x, int y) {}\n\nvar a = new Point(1, 2);\nvar b = new Point(1, 2);\nSystem.out.println(a == b); // true",
+          "note": "実行には java --enable-preview が必要（説明用の例）"
+        },
+        {
+          "layout": "points",
+          "heading": "値オブジェクト以外の注目機能",
+          "points": [
+            "JEP 543 構造化並行性が正式機能に",
+            "JEP 542 PEMエンコーディングが正式機能に",
+            "JEP 540 Simple JSON APIがインキュベーターで登場"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "値オブジェクトを試したい", "then": "JDK 28で --enable-preview を付けて実行する", "tone": "action" },
+            { "when": "構造化並行性を使ってきた", "then": "JDK 28では --enable-preview なしで使える", "tone": "info" },
+            { "when": "本番の移行計画を立てたい", "then": "正式リリースは2027年3月の予定", "tone": "info" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Molmo 3で、3D空間理解に対応したオープンモデルがApache 2.0で使える",
+      "Web: LaravelがGo版をベータ公開し、型チェックの恩恵をWebフレームワークに",
+      "プログラミング言語: JDK 28が機能凍結。値オブジェクトで == の意味が変わる"
+    ],
+    "closing": "明日もAIとWebの最前線をお届けします。"
+  }
+}
