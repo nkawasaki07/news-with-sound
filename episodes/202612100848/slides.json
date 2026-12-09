@@ -1,0 +1,198 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月10日（木）",
+  "subTheme": "モバイル・デスクトップ",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Cohere、文字起こしモデル「Transcribe 2」と軽量版「Nano」をオープンウェイトで公開",
+      "published": "2026年12月7日",
+      "source": "TechCrunch、Unite.AI",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "誤りの少ない文字起こしモデルを、Apache 2.0で自前運用できる",
+          "sub": "Cohereが12/7、2B版と450M版のNanoを公開。14言語・単語タイムスタンプ対応"
+        },
+        {
+          "layout": "stats",
+          "heading": "英語7データセットの平均単語誤り率",
+          "stats": [
+            {
+              "value": "6.26%",
+              "label": "前モデル（2026年3月版）"
+            },
+            {
+              "value": "4.39%",
+              "label": "Transcribe 2"
+            }
+          ]
+        },
+        {
+          "layout": "points",
+          "heading": "文字起こしと同時にできること",
+          "points": [
+            "単語ごとのタイムスタンプを別モデルなしで出力",
+            "話している言語を自動で判別",
+            "逐語モードと、読みやすく整えるクリーンモード",
+            "TransformersとvLLMで動作し、CohereのAPIでも使える"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "会議の議事録に使いたい",
+              "then": "話者分離は非対応。外部の話者分離モデルと組み合わせる",
+              "tone": "warn"
+            },
+            {
+              "when": "短い音声を扱う",
+              "then": "4秒未満は言語を指定する（Cohereの推奨）",
+              "tone": "action"
+            },
+            {
+              "when": "精度で選びたい",
+              "then": "多言語の数値はCohere測定。自分の音声で確かめる",
+              "tone": "info"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "TanStack、仕様を「法則」として書いてバグを探す「TanStack Oracles」を早期プレビュー公開",
+      "published": "2026年12月3日",
+      "source": "TanStack公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "仕様を「法則」として書き、実装が守っているかを機械に確かめさせる",
+          "sub": "TanStack作者のKyle Mathews氏が12/3、@tanstack/oraclesを早期プレビューで公開"
+        },
+        {
+          "layout": "steps",
+          "heading": "検証の流れ",
+          "steps": [
+            "法則: 守るべきふるまいを文章で書き、根拠と範囲も記す",
+            "モデル: 正解を別の方法で計算する参照実装を用意する",
+            "履歴: 操作の列を本物のコードとモデルに流して結果を比べる",
+            "oracle-gaps: コードを書き換え、どの法則も気づかない穴を報告"
+          ]
+        },
+        {
+          "layout": "stats",
+          "heading": "作者が報告した成果",
+          "stats": [
+            {
+              "value": "100以上",
+              "label": "試したリポジトリ（全てでバグ）"
+            },
+            {
+              "value": "378件",
+              "label": "TanStack DBの既存ケース"
+            },
+            {
+              "value": "26件",
+              "label": "検査強化で新たに失敗"
+            }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "ライブラリを保守している",
+              "then": "テストが見逃す変更をoracle-gapsで洗い出せる",
+              "tone": "info"
+            },
+            {
+              "when": "試してみたい",
+              "then": "コーディングエージェントにoracles-exploreのSKILL.mdを読ませる",
+              "tone": "action"
+            },
+            {
+              "when": "本番の品質保証に使いたい",
+              "then": "早期プレビュー。成果の数値は作者の自己申告",
+              "tone": "warn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "mobile",
+      "title": "Android、端末上で「判定」だけを返すML Kit Decisions APIをアルファ公開",
+      "published": "2026年12月8日",
+      "source": "Android Developers Blog",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "文章を生成せず、端末上で「はい／いいえ」を確率付きで返す",
+          "sub": "Googleが12/8、Gemini Nano 4を使うML Kit Decisions APIをアルファ公開"
+        },
+        {
+          "layout": "code",
+          "heading": "1問のはい／いいえ判定",
+          "caption": "確率85%以上のときだけ true になる",
+          "code": "val maker = DecisionMaking.getClient()\nval urgent = maker.decide(\n  state = messageText,\n  question = BooleanQuestion(\n    id = \"is_urgent\",\n    question = \"今日返信が必要？\",\n    threshold = 0.85f,\n  ),\n)\nif (urgent.value) showPriorityBadge()",
+          "note": "公式サンプルをもとに質問文を日本語にした説明用の例。依存は genai-decision:1.0.0-alpha1"
+        },
+        {
+          "layout": "stats",
+          "heading": "速さ・電力と入力の条件",
+          "stats": [
+            {
+              "value": "3.8〜5.5倍",
+              "label": "処理速度（文章生成と比べて）"
+            },
+            {
+              "value": "約50%",
+              "label": "電力の削減（同、Google測定）"
+            },
+            {
+              "value": "768px",
+              "label": "画像の短辺の上限"
+            }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "仕分けや入力チェックを端末で行いたい",
+              "then": "はい／いいえ・選択・1〜5段階の3種類で判定できる",
+              "tone": "info"
+            },
+            {
+              "when": "動画やPDFを扱う、裏で動かしたい",
+              "then": "非対応。クラウドのGemini Decisions APIを使う",
+              "tone": "warn"
+            },
+            {
+              "when": "製品に組み込む",
+              "then": "アルファ版。非対応端末向けにクラウドへの切り替えを用意する",
+              "tone": "action"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Transcribe 2はApache 2.0で誤り率4.39%。話者分離は別途用意する",
+      "Web: TanStack Oraclesは法則と独立モデルで、テストの穴まで探す",
+      "モバイル・デスクトップ: ML Kit Decisions APIで端末上の判定を高速に得られる"
+    ],
+    "closing": "AIを文字起こし・判定・テストの部品として組み込む流れが見えた一日でした"
+  }
+}

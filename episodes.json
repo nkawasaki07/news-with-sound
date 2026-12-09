@@ -1,5 +1,13 @@
 [
   {
+    "date": "202612100848",
+    "title": "AIとWebの最前線 デイリーニュースキャスト",
+    "audioPath": "episodes/202612100848/podcast_script.mp3",
+    "scriptPath": "episodes/202612100848/podcast_script.md",
+    "slidesPath": "episodes/202612100848/slides.json",
+    "timelinePath": "episodes/202612100848/timeline.json"
+  },
+  {
     "date": "202612090848",
     "title": "AIとWebの最前線 デイリーニュースキャスト",
     "audioPath": "episodes/202612090848/podcast_script.mp3",
