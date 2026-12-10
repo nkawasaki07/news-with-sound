@@ -1,0 +1,138 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月11日（金）",
+  "subTheme": "セキュリティ",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Claude APIに「非同期ツール」、時間のかかるツールを待たずに会話を続けられる",
+      "published": "2026年12月9日",
+      "source": "Claude Platform リリースノート、Claude公式ドキュメント",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "遅いツールの結果を待たずに、Claudeが作業を続けられるようになった",
+          "sub": "Anthropicが12/9、Messages APIで非同期ツールを提供開始"
+        },
+        {
+          "layout": "code",
+          "heading": "まず「実行中」と返しておく",
+          "caption": "status が running の tool_result で、呼び出しを開いたままにする",
+          "code": "{\n  \"type\": \"tool_result\",\n  \"tool_use_id\": \"toolu_01\",\n  \"status\": \"running\",\n  \"content\": \"テストを実行中です\"\n}",
+          "note": "公式に確認できるのは status: running のみ。ほかの値は説明用の例"
+        },
+        {
+          "layout": "steps",
+          "heading": "非同期ツールの流れ",
+          "steps": [
+            "tools に待機ツール（wait tool）を宣言する",
+            "遅いツールには status: running の結果を先に返す",
+            "Claudeは別の作業を続け、やることがなければ待機ツールを呼ぶ",
+            "結果ができたら最終の tool_result を送り、Claudeが回答する"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "数分かかる自作ツールを使っている", "then": "非同期にすれば、待つ間も会話や別作業を進められる", "tone": "action" },
+            { "when": "導入を考えている", "then": "実行中の呼び出しの管理と待ち合わせはアプリ側で実装する", "tone": "warn" },
+            { "when": "対応モデルを知りたい", "then": "Models APIの capabilities.async_tools.supported を確認", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Firefox 162が公開、ページをまたぐビュートランジションに対応",
+      "published": "2026年12月8日",
+      "source": "MDN Firefox 162 リリースノート、CSS-Tricks",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "ページをまたぐビュートランジションが、主要ブラウザでそろって使える",
+          "sub": "Mozillaが12/8にFirefox 162を公開し、この機能はBaselineになった"
+        },
+        {
+          "layout": "code",
+          "heading": "CSSの数行でページ遷移にアニメーション",
+          "caption": "同一オリジンのページ間で、移動時のアニメーションを有効にする",
+          "code": "@view-transition {\n  navigation: auto;\n}",
+          "note": "両方のページに書く。pageswap・pagereveal イベントで細かく調整できる"
+        },
+        {
+          "layout": "points",
+          "heading": "ほかにも既定で使えるようになった機能",
+          "points": [
+            "headingoffset 属性で、中の見出しレベルをずらせる",
+            "CSS Typed OM が全チャネルで既定有効",
+            "fetch の body に ReadableStream を渡すストリーミングアップロード",
+            "background-clip: border-area（こちらもBaselineに）"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "MPAでページ遷移を滑らかにしたい", "then": "@view-transition をプログレッシブに追加できる", "tone": "action" },
+            { "when": "コンポーネントで見出しレベルがずれる", "then": "headingoffset と :heading() を検討する", "tone": "info" },
+            { "when": "大きなファイルをアップロードする", "then": "ReadableStream を使えば全体をメモリに溜めずに送れる", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "security",
+      "title": "マイクロソフト12月の更新、IISを狙う「NemesIIS」に要注意",
+      "published": "2026年12月8日",
+      "source": "BleepingComputer集計、PlayCISO、Searchlight Cyber・Huntress報告",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "過去最大の月例更新。IISはリクエスト1回で乗っ取られる恐れがある",
+          "sub": "マイクロソフトが12/8に公開。悪用済みゼロデイ2件を含む（件数はBleepingComputer集計）"
+        },
+        {
+          "layout": "stats",
+          "heading": "12月の更新の規模",
+          "stats": [
+            { "value": "1,541", "label": "修正された脆弱性" },
+            { "value": "105", "label": "Critical（緊急）" },
+            { "value": "9.8", "label": "NemesIISのCVSS" }
+          ]
+        },
+        {
+          "layout": "steps",
+          "heading": "当てる順番",
+          "steps": [
+            "公開しているIISサーバーにNemesIIS（CVE-2026-142748）の修正",
+            "ExchangeはOWAの緩和策を維持・確認し、恒久修正を待つ",
+            "Azure API Management Classicはシークレットを再発行",
+            "SharePointほか残りのサーバーと端末を更新"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": ".NET FrameworkのASP.NETをIISで公開", "then": "最優先で更新し再起動。12/9から攻撃が報告されている", "tone": "action" },
+            { "when": "Exchange Server SEを運用", "then": "12/9時点でMS上は緩和策のみ。修正済みとの報道と食い違う", "tone": "warn" },
+            { "when": "Windows Server 2012/2012 R2を使用", "then": "今回の更新対象外。移行か公開停止を検討", "tone": "warn" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Claude APIの非同期ツールで、遅いツールを待たずに進められる",
+      "Web: Firefox 162でページをまたぐビュートランジションがBaselineに",
+      "セキュリティ: 過去最大の12月更新。NemesIISとExchangeを最優先に"
+    ],
+    "closing": "IISやExchangeの担当者は、週末前に対応状況を確認しましょう"
+  }
+}
