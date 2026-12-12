@@ -1,0 +1,134 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月13日（日）",
+  "subTheme": "プログラミング言語",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Thinking Machines、Inkling 2 Mini Baseをオープンウェイトで公開",
+      "published": "2026年12月11日",
+      "source": "Thinking Machines Lab公式、MarkTechPost",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "チャット調整前の素のモデルを、Apache 2.0で自由に育てられる",
+          "sub": "Thinking Machines Labが12/11、Inkling 2 Miniの土台のベースモデルを公開"
+        },
+        {
+          "layout": "stats",
+          "heading": "小さく動かし、深く考える構造",
+          "stats": [
+            { "value": "26.4B", "label": "総パラメータ" },
+            { "value": "3.4B", "label": "1パスで動く分（MoE）" },
+            { "value": "12層×3回", "label": "中間層をループして再利用" }
+          ]
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "同じ質問でも、ふるまいが違う",
+          "before": { "label": "チャット版 Inkling 2 Mini", "text": "「フランスの首都は？」に「パリ」と答える" },
+          "after": { "label": "ベース版 Inkling 2 Mini Base", "text": "質問の一覧やクイズなど、続きの文章を生成する" },
+          "note": "発表元が示した例。ベース版は続きを予測するオートコンプリートに近い"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "独自の人格や応答形式のモデルを作りたい", "then": "TinkerのLoRA微調整か、Hugging Faceの重みから始められる", "tone": "action" },
+            { "when": "手元のGPUで動かしたい", "then": "重みは約20GB。32GB以上のVRAMが推奨", "tone": "info" },
+            { "when": "そのままチャットに使いたい", "then": "安全性の事後学習は未実施。チャット用途は非推奨", "tone": "warn" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Chromeチーム、CSS Wrapped 2026で今年の新機能33個を総まとめ",
+      "published": "2026年12月8日",
+      "source": "Chrome for Developers ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "JSに頼っていたUIが、CSSとHTMLだけで書ける場面がまた増えた",
+          "sub": "Chromeチームが12/8、今年Chromeに入ったCSS・HTML・UI機能を年次まとめで紹介"
+        },
+        {
+          "layout": "stats",
+          "heading": "紹介する機能は年々増加",
+          "stats": [
+            { "value": "22個", "label": "CSS Wrapped 2025" },
+            { "value": "33個", "label": "CSS Wrapped 2026" }
+          ]
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "文字色の白黒切り替えが1行に",
+          "before": { "label": "これまで", "text": "背景色ごとに文字色をJSや手計算で決める" },
+          "after": { "label": "contrast-color()（説明用の例）", "code": ".button {\n  background: var(--brand);\n  color: contrast-color(var(--brand));\n}" },
+          "note": "Chrome 147で対応。コードは説明用の例"
+        },
+        {
+          "layout": "timeline",
+          "heading": "今年入った主な機能",
+          "events": [
+            { "when": "Chrome 147", "what": "contrast-color()で読める文字色を自動選択" },
+            { "when": "Chrome 149", "what": "ギャップデコレーションで隙間に罫線" },
+            { "when": "Chrome 158", "what": ":playing・:pausedで動画の状態を判定", "current": true }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "language",
+      "title": "Go 1.27.5と1.26.12、標準ライブラリの脆弱性6件を修正",
+      "published": "2026年12月8日",
+      "source": "Go公式セキュリティアナウンス（oss-security）",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Goを更新したら、アプリの再ビルドと再配備までがセット",
+          "sub": "Goチームが12/8、Go 1.27.5と1.26.12で標準ライブラリの脆弱性6件を修正"
+        },
+        {
+          "layout": "points",
+          "heading": "6件の中身",
+          "points": [
+            "HTTPSプロキシ利用時、プロキシに中身が見える恐れ（CVE-2026-97053）",
+            "残り5件はCPU・メモリを大量消費させるサービス妨害",
+            "対象はnet/http、ReverseProxy、mime/multipart、encoding/json"
+          ]
+        },
+        {
+          "layout": "steps",
+          "heading": "対応の手順",
+          "steps": [
+            "ツールチェーンをGo 1.27.5か1.26.12に更新する",
+            "アプリを再ビルドして配備し直す",
+            "go version <バイナリ> で新しい版になったか確認する"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "Goで書いたサーバーやCLIを運用している", "then": "再ビルドと再配備が必要。Goの更新だけでは直らない", "tone": "action" },
+            { "when": "外部のHTTPSプロキシ経由で通信している", "then": "通信内容が見える恐れがある。優先して更新", "tone": "warn" },
+            { "when": "Go 1.25以前を使っている", "then": "今回の修正の対象外。サポート中の版へ移行を", "tone": "warn" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Inkling 2 Mini Baseで、ベースモデルを自前で育てる選択肢が増えた",
+      "Web: CSS Wrapped 2026は33機能。CSSとHTMLで書けるUIを年末におさらい",
+      "プログラミング言語: Goは6件の修正。更新後の再ビルドと再配備を忘れずに"
+    ],
+    "closing": "良い日曜日をお過ごしください"
+  }
+}
