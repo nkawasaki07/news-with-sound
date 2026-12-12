@@ -1,0 +1,188 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月13日（日）",
+  "subTheme": "プログラミング言語",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "OpenAI、GPT-6.3 Astraを公開　音声・動画の直接理解と持続モード",
+      "published": "2026年12月12日",
+      "source": "マイナビニュース TECH+、WEEL",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "音声と動画をそのまま理解し、1つの依頼に長時間取り組めるモデルが登場",
+          "sub": "OpenAIが12/11（現地時間）にGPT-6.3 Astraを発表。ChatGPT・Codex・APIで提供"
+        },
+        {
+          "layout": "stats",
+          "heading": "動画ベンチの1回答あたり推定コスト",
+          "stats": [
+            {
+              "value": "5.11ドル",
+              "label": "GPT-6.2 Astra"
+            },
+            {
+              "value": "0.26ドル",
+              "label": "GPT-6.3 Astra"
+            }
+          ]
+        },
+        {
+          "layout": "points",
+          "heading": "APIで変わるところ・変わらないところ",
+          "points": [
+            "モデル名は gpt-6.3-astra",
+            "標準料金は入力8ドル・出力40ドル（100万トークン）で据え置き",
+            "処理速度は標準・高速モードとも25%向上",
+            "持続モードはResponses APIでベータ、1ターン24時間まで"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "音声や動画をAPIで分析している",
+              "then": "文字起こしやフレーム切り出しの前処理を省けるか試す",
+              "tone": "action"
+            },
+            {
+              "when": "長いエージェント処理を組んでいる",
+              "then": "持続モードはベータ。期限と途中更新の扱いを確認",
+              "tone": "warn"
+            },
+            {
+              "when": "ベンチ結果で選びたい",
+              "then": "Terminal-Bench 4.1の67.3%は発表元の値",
+              "tone": "info"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Astro 7.5、ビルド成果物をそのまま別環境へ持ち運べるように",
+      "published": "2026年12月10日",
+      "source": "Astro公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "CIでビルドしたdistを、再ビルドせず別のマシンへそのまま置ける",
+          "sub": "Astroが12/10に7.5を公開。サーバーコードのパス解決を相対パスに変更"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "サーバーコードがファイルを探す基準",
+          "before": {
+            "label": "7.4まで",
+            "text": "ビルドしたマシンの絶対パス"
+          },
+          "after": {
+            "label": "7.5から",
+            "text": "サーバーエントリーポイントからの相対パス"
+          },
+          "note": "説明用の例。Nodeアダプターはdistの隣にnode_modulesを置き node dist/server/entry.mjs で起動"
+        },
+        {
+          "layout": "code",
+          "heading": "サーバーアイランドのURL接頭辞を変更",
+          "caption": "既定は /_server-islands/。先頭と末尾は / が必須",
+          "code": "// astro.config.mjs\nexport default defineConfig({\n  serverIslands: {\n    routePrefix:\n      '/proxied/_internal-islands/',\n  },\n});",
+          "note": "公式の値の例をもとにした記述イメージ。base設定があれば自動で前に付く"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "CIでビルドし別サーバーへデプロイしている",
+              "then": "再ビルドの工程を省けるか確認する",
+              "tone": "action"
+            },
+            {
+              "when": "コンテンツが大量でメモリが厳しい",
+              "then": "実験的な外部保存（公式SQLiteドライバー）を試せる",
+              "tone": "info"
+            },
+            {
+              "when": "アップグレードしたい",
+              "then": "npx @astrojs/upgrade。Node・MDXアダプターも同時に更新",
+              "tone": "info"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "language",
+      "title": "Ruby 4.1.0-preview2公開　RactorごとのGCと「所有者」ルール",
+      "published": "2026年12月8日",
+      "source": "Ruby公式サイト",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Ruby 4.1はRactor周りが大きく変わる。正式版の前に手元で試すとき",
+          "sub": "12/8にRuby 4.1.0-preview2が公開。GCのRactor単位化と互換性の変更を含む"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "Ractor#monitor が送る値",
+          "before": {
+            "label": "4.0まで",
+            "text": "終了を表すSymbolだけ"
+          },
+          "after": {
+            "label": "4.1.0-preview2",
+            "code": "r = Ractor.new { :ok }\nr.monitor(port = Ractor::Port.new)\nport.receive #=> [r, :exited]"
+          },
+          "note": "どのRactorが終わったかを一緒に受け取れる（公式の記述例）"
+        },
+        {
+          "layout": "points",
+          "heading": "既存コードが動かなくなりうる変更",
+          "points": [
+            "クラスやモジュールを変更できるのは作成したRactorだけ",
+            "Ractor#value は1回だけ呼べる",
+            "Symbol#to_s が凍結された文字列を返す",
+            "すべての Regexp が凍結される"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "Ractorを使っている",
+              "then": "クラス変更やvalueの呼び方をpreview2で確認する",
+              "tone": "action"
+            },
+            {
+              "when": "Symbol#to_sの戻り値を書き換えている",
+              "then": "凍結でエラーになる。dupしてから変更する",
+              "tone": "warn"
+            },
+            {
+              "when": "正式版を待つ",
+              "then": "例年は12月25日公開。今回も同様と見るのは推測",
+              "tone": "info"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: GPT-6.3 Astraが音声・動画を直接処理、料金は据え置き",
+      "Web: Astro 7.5でビルド成果物を再ビルドなしで持ち運べるように",
+      "プログラミング言語: Ruby 4.1.0-preview2はRactor周りに互換性の変更"
+    ],
+    "closing": "年末の正式版ラッシュの前に、手元のテストを回しておきましょう"
+  }
+}
