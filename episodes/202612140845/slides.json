@@ -1,0 +1,134 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月14日（月）",
+  "subTheme": "セキュリティ",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Google、文字起こし専用の「Gemini Transcribe 1」と「Transcribe Live 1」を公開",
+      "published": "2026年12月10日",
+      "source": "Google公式ブログ、Impress Watch、labmemo",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "8時間の録音を1回で文字起こしできる専用モデルが、Gemini APIで使える",
+          "sub": "Googleが12/10、録音向けTranscribe 1とリアルタイム向けTranscribe Live 1を発表"
+        },
+        {
+          "layout": "stats",
+          "heading": "Gemini Transcribe 1の主な仕様",
+          "stats": [
+            { "value": "8時間", "label": "1リクエストの最大音声長" },
+            { "value": "93言語", "label": "対応言語（Live 1は88）" },
+            { "value": "1,000語", "label": "登録できるカスタム語彙" }
+          ]
+        },
+        {
+          "layout": "stats",
+          "heading": "1リクエストで扱える長さ",
+          "stats": [
+            { "value": "1時間", "label": "Gemini 3.5 Transcribe" },
+            { "value": "8時間", "label": "Gemini Transcribe 1" }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "会議の議事録で話者を分けたい", "then": "話者分離は最大8人、ただし15分未満の録音に限る", "tone": "warn" },
+            { "when": "専門用語の誤認識に困っている", "then": "カスタム語彙に用語を登録して試す", "tone": "action" },
+            { "when": "ベンチの順位で選びたい", "then": "Voice Arena 1位などはGoogleの発表値として見る", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Zed、Rust製UIフレームワーク「GPUI」を独立リポジトリで公開、ブラウザでも動作",
+      "published": "2026年12月9日",
+      "source": "Zed公式ブログ、Phoronix、AlphaSignal",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Zedの描画エンジンGPUIが独立し、同じRustコードがブラウザでも動く",
+          "sub": "Zed Industriesが12/9、GPUIを専用リポジトリに切り出し、Apache 2.0で公開"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "GPUIの立ち位置が変わった",
+          "before": { "label": "これまで", "text": "Zedのモノレポ内の一部。デスクトップ向け" },
+          "after": { "label": "これから", "text": "独立リポジトリとgpui.rs。デスクトップとWebAssembly（ブラウザ）" },
+          "note": "ZedとDeltaも外部依存としてGPUIを使う形に移行"
+        },
+        {
+          "layout": "code",
+          "heading": "導入は cargo add から",
+          "caption": "公式READMEの依存指定を、テーブル形式に整理した例",
+          "code": "# cargo add gpui でも追加できる\n[dependencies]\ngpui = { version = \"*\" }\n\n[dependencies.gpui_platform]\nversion = \"*\"\nfeatures = [\"font-kit\", \"wayland\", \"x11\"]",
+          "note": "gpui_platformはOSごとの窓とテキスト処理を選ぶ任意の依存（説明用の例）"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "Rustでデスクトップとブラウザの両方に出したい", "then": "gpui.rsの例とショーケースから試す", "tone": "info" },
+            { "when": "本番アプリに採用したい", "then": "まだ1.0前。版ごとの互換性のない変更に備える", "tone": "warn" },
+            { "when": "コーディングエージェントで開発したい", "then": "同梱のAGENTS.mdとスキルを読ませる", "tone": "action" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "security",
+      "title": "Microsoft、IISの悪用済み脆弱性CVE-2026-105519を定例外で緊急修正",
+      "published": "2026年12月10日",
+      "source": "Microsoft MSRC、BleepingComputer、The Hacker News",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "IISに2件目の悪用済み脆弱性。12/8と12/10の更新を両方入れる",
+          "sub": "Microsoftが12/10、CVE-2026-105519を定例外で修正。NemesIISの調査中に発見"
+        },
+        {
+          "layout": "timeline",
+          "heading": "1週間で2件のIIS関連パッチ",
+          "events": [
+            { "when": "12月8日", "what": "月例更新でNemesIIS（.NET Framework）を修正" },
+            { "when": "12月10日", "what": "IISのCVE-2026-105519を緊急修正", "current": true },
+            { "when": "12月13日", "what": "CISAが連邦機関に求めた対応期限" }
+          ]
+        },
+        {
+          "layout": "points",
+          "heading": "狙われる条件",
+          "points": [
+            "ASP.NETフォーム認証と、設定ファイルによるアクセス制限を使うアプリ",
+            "認証不要・操作不要で、細工したリクエスト1つで攻撃できる",
+            "構成次第で制限回避・情報漏えい・DoS・リモートコード実行"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "IISを公開している", "then": "12/10の緊急更新と12/8の.NET Framework更新を両方適用し再起動", "tone": "action" },
+            { "when": "12/10の更新だけ入れた", "then": "NemesIISの修正は含まれない。.NET Framework更新を確認", "tone": "warn" },
+            { "when": "侵害が疑われる", "then": "ASP.NETのマシンキー流出を調べ、ローテーションする", "tone": "action" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Gemini Transcribe 1は8時間・93言語。話者分離は15分未満の録音に限る",
+      "Web: GPUIが独立し、Rust製UIをデスクトップとブラウザで共有できるように。ただし1.0前",
+      "セキュリティ: IISは12/8と12/10の両方の更新と再起動を今日中に確認"
+    ],
+    "closing": "今週も良い一週間を。"
+  }
+}
