@@ -1,0 +1,191 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月15日（火）",
+  "subTheme": "インフラ・DevOps",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "GitHub Copilot、ツール呼び出しをJavaScriptでまとめて実行する機能をプレビュー公開",
+      "published": "2026年12月10日",
+      "source": "GitHub Changelog",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Copilotが小さなJavaScriptを書いて、ツール呼び出しをまとめて実行する",
+          "sub": "GitHubが12/10、プログラムによるツール呼び出しをパブリックプレビューで追加"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "モデルとの往復が減る",
+          "before": {
+            "label": "これまで（イメージ）",
+            "text": "ツールを1回呼ぶたびに、結果をモデルへ戻して次を考える"
+          },
+          "after": {
+            "label": "新方式（イメージ）",
+            "text": "run_programで呼び出しを連結・ループ・絞り込みし、最終結果だけ返す"
+          },
+          "note": "プログラムは制限された環境で動き、権限確認やサンドボックス設定はそのまま効く"
+        },
+        {
+          "layout": "steps",
+          "heading": "有効にする方法（既定はオフ）",
+          "steps": [
+            "CLI v1.0.123以降: /settings programmaticToolCalling on の後に再起動",
+            "アプリ v1.7.0以降: 設定のExperimentalで有効化（新規セッションのみ）",
+            "SDK v2.0.11以降: tools.programmaticToolCalling.enabled を true にする"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "ツールを何度も呼ぶ長い作業が多い",
+              "then": "プレビューを有効にして、往復回数とトークンの変化を確かめる",
+              "tone": "action"
+            },
+            {
+              "when": "BusinessやEnterpriseで使っている",
+              "then": "利用可否は組織のCopilotポリシーに従う",
+              "tone": "info"
+            },
+            {
+              "when": "安全面が気になる",
+              "then": "ファイル・ネットワーク・シェルへの直接アクセスはない",
+              "tone": "info"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Hono 5.0リリース、ESM専用になりサイズは約半分に",
+      "published": "2026年12月8日",
+      "source": "Hono GitHub Releases、npm",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "HonoがESM専用になり、本体のサイズは約半分になった",
+          "sub": "Hono 5.0.0を12/8に公開。アダプターの分離とエージェント向けツールも同時に"
+        },
+        {
+          "layout": "stats",
+          "heading": "インストールサイズ",
+          "stats": [
+            {
+              "value": "1.32MB",
+              "label": "v4.13.23"
+            },
+            {
+              "value": "0.71MB",
+              "label": "v5.0.0"
+            }
+          ]
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "アダプターは別パッケージへ",
+          "before": {
+            "label": "Hono 4",
+            "code": "import { handle } from 'hono/vercel'"
+          },
+          "after": {
+            "label": "Hono 5",
+            "code": "import { handle } from '@hono/vercel'"
+          },
+          "note": "インポート先の書き換え例。aws-lambda・bun・deno なども @hono/ の別パッケージに移った"
+        },
+        {
+          "layout": "impact",
+          "heading": "アップグレード前のチェック",
+          "rows": [
+            {
+              "when": "Node.jsで動かしている",
+              "then": "Node.js 22.12以降が必要",
+              "tone": "action"
+            },
+            {
+              "when": "署名付きクッキーを使っている",
+              "then": "v4発行のクッキーは検証に失敗する。再発行が必要",
+              "tone": "warn"
+            },
+            {
+              "when": "すぐには上げられない",
+              "then": "Hono 4は2027年4月末までセキュリティ修正が続く",
+              "tone": "info"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "infra",
+      "title": "Grafana、可観測性に特化したオープンウェイトモデル「O11y-1 Flash」を公開",
+      "published": "2026年12月10日",
+      "source": "Grafana Labs、The New Stack",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "ダッシュボード作成や障害調査をこなすモデルを、自社インフラで動かせる",
+          "sub": "Grafana Labsが12/10に公開。27B・Apache 2.0。ベンチは自社測定の値"
+        },
+        {
+          "layout": "stats",
+          "heading": "o11y-bench 1.1の正答率（Grafana測定）",
+          "stats": [
+            {
+              "value": "64.1%",
+              "label": "元のQwen3.8-27B"
+            },
+            {
+              "value": "81.3%",
+              "label": "O11y-1 Flash"
+            }
+          ]
+        },
+        {
+          "layout": "code",
+          "heading": "vLLMで立ち上げる",
+          "caption": "Grafanaが示す起動コマンド。Grafana MCPサーバー経由で操作する",
+          "code": "vllm serve grafanalabs/o11y-1-flash \\\n  --reasoning-parser qwen3 \\\n  --enable-auto-tool-choice \\\n  --tool-call-parser qwen3_xml",
+          "note": "BF16版とFP8版をHugging Faceで配布"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "テレメトリーを外部AIに送れない",
+              "then": "自社インフラで動かし、Grafana MCPサーバーにつなぐ",
+              "tone": "action"
+            },
+            {
+              "when": "エージェントの失敗を見つけたい",
+              "then": "Gavel-1 FlashとNanoは重みを公開。Nanoは合否判定に不向き",
+              "tone": "warn"
+            },
+            {
+              "when": "性能を比べたい",
+              "then": "数値はすべてGrafanaの自社測定。自分の環境で確かめる",
+              "tone": "info"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Copilotのプログラムによるツール呼び出しは、往復とトークンを減らす新方式",
+      "Web: Hono 5.0はESM専用。Node.js 22.12以降と署名付きクッキーの再発行に注意",
+      "インフラ・DevOps: O11y-1 Flashで可観測性エージェントを自社運用できる。数値は自社測定"
+    ],
+    "closing": "Hono 4から上げる方は、Node.jsのバージョンとクッキーの扱いを先に確認しましょう。"
+  }
+}
