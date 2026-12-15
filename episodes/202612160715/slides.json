@@ -1,0 +1,142 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月16日（水）",
+  "subTheme": "プログラミング言語",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "DeepSeek、V4.1-Flash-1214を公開　並列ツール呼び出しとPC操作に対応",
+      "published": "2026年12月14日",
+      "source": "DeepSeek公式 API Docs、MarkTechPost",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "同じdeepseek-flashのまま、ツールを並列に呼べる版へ切り替わった",
+          "sub": "DeepSeekが12/14にV4.1-Flash-1214を公開。Web・アプリ・APIで提供、価格は変更なし"
+        },
+        {
+          "layout": "stats",
+          "heading": "Terminal-Bench 4.1の変化（自己申告）",
+          "stats": [
+            { "value": "39.2", "label": "前の版（1017）" },
+            { "value": "61.1", "label": "新しい版（1214）" }
+          ]
+        },
+        {
+          "layout": "stats",
+          "heading": "モデルの規模",
+          "stats": [
+            { "value": "552B", "label": "MoE本体のパラメータ" },
+            { "value": "100万", "label": "トークンの文脈長" },
+            { "value": "384K", "label": "最大出力トークン" }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "APIでdeepseek-flashを使っている", "then": "コード変更なしで1214に切り替わった。エージェントの挙動を確認する", "tone": "action" },
+            { "when": "PC操作を任せたい", "then": "macOS 14以降かWindows 11 x64で、Claude Code等のクライアント経由で使う", "tone": "info" },
+            { "when": "性能で選びたい", "then": "ベンチマークはDeepSeekの自己申告。自前運用は614GBのVRAMが必要", "tone": "warn" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Safari Technology Preview 258、fetchLater()を追加しunloadイベントを廃止",
+      "published": "2026年12月10日",
+      "source": "WebKit公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Safariのプレビュー版で、離脱時の送信はunloadからfetchLater()へ",
+          "sub": "WebKitチームが12/10にSafari Technology Preview 258を公開。macOS Golden Gate・Tahoe向け"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "離脱時の計測送信の書き方",
+          "before": {
+            "label": "これまで（unloadは削除された）",
+            "code": "addEventListener(\"unload\", () => {\n  navigator.sendBeacon(\"/log\", data);\n});"
+          },
+          "after": {
+            "label": "fetchLater()で予約（説明用の例）",
+            "code": "const r = fetchLater(\"/log\", {\n  method: \"POST\",\n  body: data,\n  activateAfter: 60000,\n});\nr.activated; // 送信済みならtrue"
+          },
+          "note": "ページ終了時か指定時間後にブラウザが送信する。URLや値は説明用の例"
+        },
+        {
+          "layout": "points",
+          "heading": "CSS・Canvasに入った新機能",
+          "points": [
+            "background-clip: text border-area に対応",
+            "CSSのURLリクエスト修飾子 integrity() に対応",
+            "ブロックコンテナで white-space-trim: discard-inner に対応",
+            "Canvasに CanvasToneMapping を追加"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "unloadで計測データを送っている", "then": "fetchLater()やpagehide、visibilitychangeへの置き換えを検討する", "tone": "action" },
+            { "when": "scroll-snap-margin-* を書いている", "then": "別名は削除された。scroll-margin-* に書き換える", "tone": "warn" },
+            { "when": "preloadでSRIを指定している", "then": "integrityが一致しないとプリロードは再利用されなくなる", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "language",
+      "title": "Python 3.16.0 alpha 3が公開予定日に登場、??演算子を試せる最初のアルファに",
+      "published": "2026年12月15日",
+      "source": "python.org、TecAdmin、Real Python",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Noneのときだけ既定値を使う ?? 演算子を、alpha 3で試せる見込み",
+          "sub": "Python 3.16.0 alpha 3が12/15に公開。??はalpha 2の後にmainへ入ったため初収録の見込み"
+        },
+        {
+          "layout": "code",
+          "heading": "or と ?? の違い",
+          "caption": "0や空文字列はorだと既定値に置き換わるが、??ならそのまま残る",
+          "code": "timeout = 0\ntimeout or 30   # 30\ntimeout ?? 30   # 0\n\nport = config.get(\"port\") ?? 8080",
+          "note": "Real Python・TecAdmin掲載の例をもとにした説明用の例。代入形の ??= は見送り"
+        },
+        {
+          "layout": "timeline",
+          "heading": "Python 3.16の予定",
+          "events": [
+            { "when": "2026年11月24日", "what": "運営委員会がPEP 824（??）を承認" },
+            { "when": "2026年12月15日", "what": "alpha 3公開（??を初収録の見込み）", "current": true },
+            { "when": "2027年5月4日", "what": "beta 1で機能凍結" },
+            { "when": "2027年10月5日", "what": "Python 3.16正式版" }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "x if x is not None else 既定値 を多用している", "then": "3.16以降は ?? で短く書ける。0やFalseを残したい箇所に向く", "tone": "info" },
+            { "when": "alpha 3で試したい", "then": "検証用の環境に入れる。アルファ版は本番環境での利用は非推奨", "tone": "warn" },
+            { "when": "?. を待っている", "then": "PEP 823はまだ審議中。3.16に入るかは未定", "tone": "info" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: DeepSeekのFlashが1214版に更新。並列ツール呼び出しとPC操作に対応",
+      "Web: Safari TP 258でfetchLater()が入りunloadは削除。離脱時の計測送信は置き換えを検討",
+      "プログラミング言語: Python 3.16の ?? はNoneだけを補う演算子。alpha 3で挙動を確かめられる見込み"
+    ],
+    "closing": "DeepSeekを使っている方は、切り替わったモデルの挙動を一度確認しておきましょう"
+  }
+}
