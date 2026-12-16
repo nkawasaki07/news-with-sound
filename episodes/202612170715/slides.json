@@ -1,0 +1,132 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月17日（木）",
+  "subTheme": "モバイル・デスクトップ",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Claude APIの公式Rust SDKがパブリックベータ、「Claudeでサインイン」もベータ公開",
+      "published": "2026年12月16日",
+      "source": "Claude Platformリリースノート",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "RustからClaude APIを公式SDKで呼べるようになった",
+          "sub": "Anthropicが12/16、公式Rust SDKをパブリックベータで公開。同日「Claudeでサインイン」もベータ"
+        },
+        {
+          "layout": "code",
+          "heading": "導入は1行",
+          "caption": "crate名は anthropic",
+          "code": "cargo add anthropic",
+          "note": "認証はAPIキー、Workload Identity Federation、ant CLIプロファイルから選べる"
+        },
+        {
+          "layout": "steps",
+          "heading": "「Claudeでサインイン」を始める流れ",
+          "steps": [
+            "Claude Consoleで、申請なしにサインイン用アプリを作る",
+            "最大10人のテストユーザーで動作を確かめる",
+            "審査に出して公開する"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "RustでClaudeを使うアプリを作っている", "then": "公式SDKを試せる。1.0まではマイナー版でも破壊的変更がありうる", "tone": "warn" },
+            { "when": "BedrockやGoogle Cloud経由で使っている", "then": "Bedrock、Google Cloud、Microsoft Foundryにも対応", "tone": "info" },
+            { "when": "自社アプリにClaudeアカウント連携を入れたい", "then": "「Claudeでサインイン」をテストユーザーで試せる", "tone": "action" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Cloudflare Workersに、APIキー不要で外部クラウドを呼べるOIDCバインディング",
+      "published": "2026年12月16日",
+      "source": "The Cloudflare Blog",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Workerのコードに、外部クラウドの鍵を置かなくてよくなった",
+          "sub": "Cloudflareが12/16、federated_credentialsとoidc_tokensの2バインディングをオープンベータで追加"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "鍵の持ち方が変わる",
+          "before": { "label": "これまで", "text": "長期のAPIキーをシークレットに保存し、コードが読んで付与する" },
+          "after": { "label": "federated_credentials", "text": "ランタイムが短命な認証情報で認証。コードはトークンも鍵も見ない" },
+          "note": "宛先はHTTPSのみ。各社の許可済みホストにだけ送れる"
+        },
+        {
+          "layout": "stats",
+          "heading": "数字で見る仕組み",
+          "stats": [
+            { "value": "4社", "label": "組み込み対応のプロバイダー" },
+            { "value": "5分", "label": "OIDCトークンの有効期限" }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "WorkerからAWSやOpenAIのAPIを呼んでいる", "then": "federated_credentialsで静的キーをなくせる（オープンベータ）", "tone": "action" },
+            { "when": "ほかのOIDC対応サービスにつなぎたい", "then": "oidc_tokensを専用のゲートウェイWorkerに集約する", "tone": "warn" },
+            { "when": "ローカル開発で使いたい", "then": "リモートバインディング対応は近日。先に1回デプロイが必要", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "mobile",
+      "title": "AndroidX Biometric 1.4.0公開、Composeから生体認証を直接呼べる",
+      "published": "2026年12月15日",
+      "source": "Android Developers Blog",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "生体認証ダイアログを、Composeの画面から直接出せるようになった",
+          "sub": "Googleが12/15、AndroidX Biometric 1.4.0と新しいBiometric Compose 1.4.0を公開"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "受け取り方と呼び出し方が変わる",
+          "before": { "label": "これまで", "text": "FragmentActivityのラッパーが必要。結果は3つのコールバックで受け取る" },
+          "after": { "label": "1.4.0", "text": "composableやComponentActivityから直接呼ぶ。結果は1つで受け取る" },
+          "note": "結果は Success / Error / CustomFallbackSelected のどれか1つ"
+        },
+        {
+          "layout": "points",
+          "heading": "壊れにくくなった点",
+          "points": [
+            "不正な設定の組み合わせは、ビルダーがコンパイル時にはじく",
+            "画面回転・折りたたみ・分割画面でもダイアログがつながったまま",
+            "代替手段のボタンを最大4個、アイコン付きで置ける"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "既存のBiometricPromptを使っている", "then": "そのまま動く。新しい画面から順に移行できる", "tone": "info" },
+            { "when": "実験的なbiometric-ktxを入れている", "then": "依存を外せる。Kotlin対応は本体に組み込まれた", "tone": "action" },
+            { "when": "Wear OSや鍵共有の暗号処理を使う", "then": "Wear OSの認証情報を自動処理。KeyAgreementにも対応", "tone": "info" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Claude APIの公式Rust SDKと「Claudeでサインイン」がベータに。1.0までは破壊的変更に注意",
+      "Web: Cloudflare Workersが長期APIキーなしで外部クラウドやAIのAPIを呼べるように",
+      "モバイル・デスクトップ: Androidの生体認証がCompose対応。既存コードは動くので新しい画面から移行"
+    ],
+    "closing": "どれもベータや新版。小さな画面やWorkerから試してみましょう"
+  }
+}
