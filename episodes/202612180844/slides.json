@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月18日（金）",
+  "subTheme": "セキュリティ",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Google、聞きながら話せる音声モデル「Gemini Live Duplex 1」を公開",
+      "published": "2026年12月16日",
+      "source": "Google公式ブログ、AgentsCamp",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "相手の話を聞きながら話せる音声AIを、APIで試せるようになった",
+          "sub": "Googleが12/16、Gemini Live Duplex 1（v1beta）と安定版Gemini Live 1を公開"
+        },
+        {
+          "layout": "stats",
+          "heading": "Duplex 1の数字",
+          "stats": [
+            { "value": "0.09ドル", "label": "音声のみ1分あたり" },
+            { "value": "88.4%", "label": "Full-Duplex-Bench v1.5平均" },
+            { "value": "2,000以上", "label": "選べる声" }
+          ]
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "ターン制から全二重へ",
+          "before": { "label": "Gemini Live 1", "text": "話し終わってから応答するターン制。安定版で70以上の言語に対応" },
+          "after": { "label": "Gemini Live Duplex 1", "text": "聞きながら話し、1 FPSの映像も見続ける全二重。主に英語向け" },
+          "note": "Duplex 1はLive Interactions API（WebRTC・WebSocket）専用"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "割り込みに強い音声エージェントを作りたい", "then": "AI Studioかgemini-live-duplex-1で試せる", "tone": "info" },
+            { "when": "無音の時間が長いアプリ", "then": "無音も秒単位で課金される。セッション設計に注意", "tone": "warn" },
+            { "when": "常時起動の見守り用途", "then": "Googleは非推奨。周囲の人の音声や映像も拾うため", "tone": "warn" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Next.js 17でwebpackサポートを削除へ、Next.js 16のLTSは2028年後半まで延長",
+      "published": "2026年12月16日",
+      "source": "Next.js公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Next.js 17でwebpackは使えなくなり、Turbopackだけになる",
+          "sub": "Next.jsチームが12/16に発表。移行できないチーム向けに16 LTSを延長"
+        },
+        {
+          "layout": "timeline",
+          "heading": "webpack終了までの流れ",
+          "events": [
+            { "when": "2026年12月16日", "what": "webpackサポート削除を予告", "current": true },
+            { "when": "2027年初め", "what": "Next.js 17でTurbopackのみに" },
+            { "when": "2028年後半", "what": "Next.js 16 LTSの修正提供が終了" }
+          ]
+        },
+        {
+          "layout": "stats",
+          "heading": "すでに大半がTurbopack",
+          "stats": [
+            { "value": "90.4%", "label": "本番ビルドの割合" },
+            { "value": "91.0%", "label": "開発セッションの割合" }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "webpackの独自設定がない", "then": "16.5へ更新し --webpack を外すだけで移行できることが多い", "tone": "action" },
+            { "when": "独自のローダーやプラグインを使う", "then": "公式の移行ガイドで対応を確認。多くのローダーは動く", "tone": "warn" },
+            { "when": "すぐには移れない", "then": "16 LTSは2028年後半まで修正提供が続く", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "security",
+      "title": "VMware vCenterの認証回避CVE-2026-123903で悪用を確認、CISAがKEVに追加",
+      "published": "2026年12月15日",
+      "source": "CISA KEV、Origami、Rapid7",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "vCenterにパスワードなしで入れる脆弱性が、実際に悪用されている",
+          "sub": "CISAが12/15、CVE-2026-123903（CVSS 9.8）をKEVに追加。回避策はない"
+        },
+        {
+          "layout": "timeline",
+          "heading": "修正から悪用確認まで",
+          "events": [
+            { "when": "11月24日", "what": "VMSA-2026-0011で修正" },
+            { "when": "11月25日", "what": "Rapid7が公開PoCを検証" },
+            { "when": "12月15日", "what": "CISAがKEVに追加", "current": true },
+            { "when": "12月18日", "what": "米連邦機関の対応期限" }
+          ]
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "11月の更新だけでは足りない",
+          "before": { "label": "11月の対応だけ", "text": "9.1.1.0200、9.0.2.0200" },
+          "after": { "label": "必要な更新", "text": "9.1.2、9.0.2.0300（8.0系は8.0 U3m）" },
+          "note": "11月に悪用されたCVE-2026-123890とは別の脆弱性"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "vCenter 9.x系を運用している", "then": "9.1.2または9.0.2.0300へ今すぐ更新", "tone": "action" },
+            { "when": "更新が終わった", "then": "vsphere.localの管理者に見覚えのないものがないか確認", "tone": "action" },
+            { "when": "更新まで時間がかかる", "then": "回避策はない。管理ネットワーク外からの接続を絞る", "tone": "warn" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Gemini Live Duplex 1で割り込みに強い音声エージェントを試せる。英語中心のベータ",
+      "Web: Next.js 17でwebpackは終了。独自設定がなければ今のうちにTurbopackへ",
+      "セキュリティ: vCenterのCVE-2026-123903は悪用済み。9.x系は11月の更新では不十分"
+    ],
+    "closing": "vCenterを運用している方は、今日のうちにバージョンの確認を。"
+  }
+}
