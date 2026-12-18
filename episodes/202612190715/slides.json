@@ -1,0 +1,134 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月19日（土）",
+  "subTheme": "インフラ・DevOps",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Mistral AI、NVIDIAと共同開発した「Mistral 5 Nano」「Flash」をプレビュー公開",
+      "published": "2026年12月17日",
+      "source": "Mistral AI公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "GPU 1枚で動く大型オープンモデル、Mistral 5 Nanoが登場",
+          "sub": "Mistral AIが12/17、NVIDIAと共同開発したNanoとFlashをプレビューとして重み公開"
+        },
+        {
+          "layout": "stats",
+          "heading": "Flashの規模と評価",
+          "stats": [
+            { "value": "422B", "label": "総パラメータ" },
+            { "value": "24B", "label": "1回の処理で動く分（MoE）" },
+            { "value": "40.4", "label": "Artificial Analysis指標" }
+          ]
+        },
+        {
+          "layout": "points",
+          "heading": "Nanoは軽量版、価格はFlashの半額",
+          "points": [
+            "Nanoは総95B・動くのは7B。Hopper世代GPU 1枚で動作",
+            "API価格はFlashが100万トークンで入力0.21ドル・出力0.60ドル",
+            "モデルIDは mistral-5-flash と mistral-5-nano"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "自社環境でオープンモデルを動かしたい", "then": "NanoならGPU 1枚から試せる（発表元の説明）", "tone": "info" },
+            { "when": "商用サービスに組み込みたい", "then": "修正MITライセンス。高収益企業やホスティング事業者は別条件", "tone": "warn" },
+            { "when": "本番で使いたい", "then": "プレビュー版で今後も改良予定。社内評価の数値は発表元の値", "tone": "warn" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Next.js、12月のセキュリティリリース16.5.2と15.5.31を公開",
+      "published": "2026年12月15日",
+      "source": "Next.js公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Next.jsの脆弱性8件が修正された。16.5.2か15.5.31へ更新を",
+          "sub": "Next.jsチームが12/15、12/1に予告していたセキュリティリリースを公開"
+        },
+        {
+          "layout": "stats",
+          "heading": "修正された脆弱性の内訳",
+          "stats": [
+            { "value": "5件", "label": "High" },
+            { "value": "3件", "label": "Medium" }
+          ]
+        },
+        {
+          "layout": "code",
+          "heading": "使っている系統に合わせて更新",
+          "caption": "公式ブログに掲載された更新コマンド",
+          "code": "npm install next@16.5.2   # 16.5系\nnpm install next@15.5.31  # 15.5系",
+          "note": "16.5.2はActive LTS、15.5.31はMaintenance LTS"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "画像最適化で利用者の画像を扱う", "then": "細工したTIFF・PNGでDoSの恐れ。すぐ更新する", "tone": "action" },
+            { "when": "Proxy（ミドルウェア）で認可している", "then": "すり抜けは今後バグ扱い。認可はデータの近くへ移す", "tone": "warn" },
+            { "when": "distDirを独自に設定している", "then": "公開ディレクトリと重なると暗号鍵が露出。既定の.nextは対象外", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "infra",
+      "title": "Kubernetes 1.38「The Lotus of the Heart」リリース、Podレベルのリソースが安定版に",
+      "published": "2026年12月16日",
+      "source": "Kubernetes公式ブログ、vinish.dev",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Pod全体でCPU・メモリの枠を共有する機能が安定版になった",
+          "sub": "Kubernetes 1.38が12/16リリース。今年最後のバージョン"
+        },
+        {
+          "layout": "stats",
+          "heading": "69件の機能強化の内訳",
+          "stats": [
+            { "value": "12", "label": "Stable" },
+            { "value": "28", "label": "Beta" },
+            { "value": "29", "label": "Alpha" }
+          ]
+        },
+        {
+          "layout": "code",
+          "heading": "Pod全体に枠を指定する",
+          "caption": "spec.resourcesでPod全体の上限を決め、コンテナで分け合う",
+          "code": "apiVersion: v1\nkind: Pod\nspec:\n  resources:\n    limits:\n      cpu: \"1\"\n      memory: 200Mi\n  containers:\n  - name: app\n  - name: sidecar",
+          "note": "説明用の例（image等は省略）。Pod作り直しなしの変更も安定版"
+        },
+        {
+          "layout": "impact",
+          "heading": "アップグレード前のチェック",
+          "rows": [
+            { "when": "metrics.k8s.io/v1alpha1などを使っている", "then": "削除済み。metrics.k8s.io/v1などへ移行する", "tone": "action" },
+            { "when": "フラグで古いフィーチャーゲートを指定", "then": "DynamicResourceAllocation等は削除。設定から外す", "tone": "action" },
+            { "when": "CIでKUBECTL_*_WEBSOCKETSを設定", "then": "WebSocketが標準になり効果なし。削除してよい", "tone": "info" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Mistral 5 NanoはGPU 1枚から。ライセンス条件とプレビュー版に注意",
+      "Web: Next.jsは16.5.2／15.5.31へ更新。認可はProxyでなくデータの近くで",
+      "インフラ・DevOps: Kubernetes 1.38は削除APIとフィーチャーゲートを確認してから"
+    ],
+    "closing": "Next.jsを使っている方は、週明けを待たずに更新を。良い週末を。"
+  }
+}
