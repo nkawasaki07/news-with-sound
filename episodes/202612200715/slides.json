@@ -1,0 +1,175 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月20日（日）",
+  "subTheme": "プログラミング言語",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Google、高速モデル「Gemini Helium」を一般提供",
+      "published": "2026年12月18日",
+      "source": "Google公式ブログ、Gemini APIドキュメント、VentureBeat",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Hydrogenの後継Gemini Heliumが、同じ料金で今日から使える",
+          "sub": "Googleが12/18に一般提供。モデルIDはgemini-heliumで、無料枠でも利用可"
+        },
+        {
+          "layout": "stats",
+          "heading": "料金は据え置き（100万トークンあたり）",
+          "stats": [
+            { "value": "1.50ドル", "label": "入力" },
+            { "value": "7.50ドル", "label": "出力" },
+            { "value": "1,048,576", "label": "トークンの文脈長" }
+          ]
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "乗り換えで変わる既定値",
+          "before": { "label": "Gemini 4 Hydrogen", "text": "思考レベルは low〜xhigh の4段階。PDFは従来の既定処理" },
+          "after": { "label": "Gemini Helium", "text": "minimal が復活して5段階（既定はhigh）。PDFは既定でページ画像のみ" },
+          "note": "PDFの文字情報も送るには content_layers を指定する"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "temperatureやtop_kを指定している", "then": "temperatureは無視され、top_kはInteractions APIで400エラー", "tone": "action" },
+            { "when": "PDFの本文を読ませている", "then": "content_layersにpage_textを追加する", "tone": "warn" },
+            { "when": "性能で選びたい", "then": "指標55（Hydrogenは50）はArtificial Analysis測定。速度はVentureBeat報道", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Nuxt 5の最初のアルファ版「5.0.0-alpha.0」が公開",
+      "published": "2026年12月15日",
+      "source": "Nuxt公式Changelog、Nuxt GitHub Releases",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Nuxt 5ではNitroが同梱されず、v3かv2かを自分で選ぶ",
+          "sub": "Nuxtが12/15に5.0.0-alpha.0を公開。アルファのため、まだ破壊的変更が入る予定"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "Nitroの入れ方が変わる",
+          "before": { "label": "Nuxt 4", "text": "Nitro v2をNuxtが同梱。クライアントとサーバーで別々のVite設定" },
+          "after": { "label": "Nuxt 5 alpha", "text": "nitroかnitropackを自分で入れる。ビルドはVite Environment APIで1本化" },
+          "note": "Nitro v2のサーバーコードが動かない場合は nitroLegacy: true"
+        },
+        {
+          "layout": "code",
+          "heading": "試すときのインストール",
+          "caption": "Nitro v3で試す場合（Nuxt公式Changelogの記述）",
+          "code": "pnpm install nuxt@alpha nitro",
+          "note": "v2のままにするなら nitropack と @nuxt/nitropack-server を入れる"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "サーバー側で自動インポートに頼っている", "then": "既定でオフ。Nuxtが示すインポートを追加する", "tone": "action" },
+            { "when": "本番アプリをすぐ移行したい", "then": "アルファ版。検証用プロジェクトで試すのが安全", "tone": "warn" },
+            { "when": "Nuxt 4を使い続けたい", "then": "5.0.0安定版から1年間サポートされる", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "language",
+      "title": "TypeScript 7.1が正式リリース、コンテンツマッパーとAPIが登場",
+      "published": "2026年12月17日",
+      "source": "TypeScript公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "TypeScript 7.1は、さらに速く、VueやAstroの埋め込みコードも型チェックできる",
+          "sub": "TypeScriptチームが12/17に正式リリース。Go製コンパイラ7.0の初の機能更新"
+        },
+        {
+          "layout": "stats",
+          "heading": "mui-docsの型チェック時間（チーム計測）",
+          "stats": [
+            { "value": "19.1秒", "label": "TypeScript 7.0" },
+            { "value": "8.77秒", "label": "TypeScript 7.1" }
+          ]
+        },
+        {
+          "layout": "points",
+          "heading": "7.1で増えたこと",
+          "points": [
+            "コンテンツマッパーで .vue や .astro の埋め込みコードを型チェック",
+            "コンパイラAPIが typescript/sync・typescript/async などに分かれて復活",
+            "import source 構文と --target es2026 に対応",
+            "実験的なWebAssembly版 @typescript/typescript-wasip1-wasm"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "分配条件型を使っている", "then": "制約チェックが厳格化。更新後に新しいエラーがないか確認", "tone": "warn" },
+            { "when": "CLIでコンテンツマッパーを使いたい", "then": "tsc --runExternalCode が必要", "tone": "action" },
+            { "when": "まず試したい", "then": "npm install -D typescript", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "category": "language",
+      "title": "PHP、全サポート版で15件の脆弱性を修正（クリティカル5件）",
+      "published": "2026年12月17日",
+      "source": "PHPセキュリティアドバイザリ、Aikido Security、Cycode",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "PHPの全サポート版に、クリティカル5件を含む修正が出た",
+          "sub": "PHPが12/17に8.6.1・8.5.14・8.4.29・8.3.38・8.2.37を公開"
+        },
+        {
+          "layout": "stats",
+          "heading": "修正された脆弱性",
+          "stats": [
+            { "value": "15件", "label": "合計" },
+            { "value": "5件", "label": "クリティカル" },
+            { "value": "9.3", "label": "最大のCVSS 4.0スコア" }
+          ]
+        },
+        {
+          "layout": "points",
+          "heading": "クリティカルになる条件",
+          "points": [
+            "MySQLに gb18030 で接続している（SQLインジェクション）",
+            "Shift_JISなど旧文字コードで escapeshellarg() 等を使う",
+            "PHPをApacheのモジュール（mod_php）として動かしている",
+            "OPcacheのJITを有効にしている（既定は無効）"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "上の条件に当てはまる", "then": "最優先で更新。PHP-FPMの再起動とコンテナ再ビルドも", "tone": "action" },
+            { "when": "PHP 8.2を使っている", "then": "12月31日でサポート終了。移行計画を立てる", "tone": "warn" },
+            { "when": "PDOでMySQLを使っている", "then": "エミュレートされたプリペアドステートメントの無効化をAikidoが推奨", "tone": "info" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Gemini Heliumは料金据え置き。PDFやサンプリング設定の既定値変更に注意",
+      "Web: Nuxt 5アルファでNitroが選択式に。試すのは検証用プロジェクトで",
+      "プログラミング言語: TypeScript 7.1は高速化とコンテンツマッパー。PHPは条件付きのクリティカル5件を修正"
+    ],
+    "closing": "年末に向けて、依存関係の更新は早めに済ませておきましょう。"
+  }
+}
