@@ -1,0 +1,196 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月22日（火）",
+  "subTheme": "インフラ・DevOps",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Anthropic、Claude Opus 5.6とSonnet 5.6を公開",
+      "published": "2026年12月21日",
+      "source": "Anthropic公式発表、Claude Platform移行ガイド",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "料金は据え置きの新Claude。ただし古い書き方はエラーになる",
+          "sub": "Anthropicが12/21にOpus 5.6とSonnet 5.6を公開。ベンチは発表元の値"
+        },
+        {
+          "layout": "stats",
+          "heading": "Opus 5.6の主な数字",
+          "stats": [
+            {
+              "value": "100万",
+              "label": "トークンの文脈長"
+            },
+            {
+              "value": "128K",
+              "label": "最大出力トークン"
+            },
+            {
+              "value": "57.6%",
+              "label": "FrontierCode 2.0 Main"
+            }
+          ]
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "思考の調整はeffortで",
+          "before": {
+            "label": "以前のモデル（400エラーに）",
+            "code": "client.messages.create(\n  model=\"claude-opus-5\",\n  max_tokens=16000,\n  thinking={\"type\": \"disabled\"},\n  messages=[...],\n)"
+          },
+          "after": {
+            "label": "Opus 5.6",
+            "code": "client.messages.create(\n  model=\"claude-opus-5-6\",\n  max_tokens=16000,\n  output_config={\"effort\": \"low\"},\n  messages=[...],\n)"
+          },
+          "note": "公式の移行ガイドの記述例をもとにした説明用の例。思考は常にオン"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "thinkingの無効化やbudget_tokensを使っている",
+              "then": "400エラーになる。effortで深さを調整する",
+              "tone": "action"
+            },
+            {
+              "when": "temperatureやtool_choiceのanyを指定している",
+              "then": "エラーの場合あり。外すかautoに変える",
+              "tone": "action"
+            },
+            {
+              "when": "費用を見積もっている",
+              "then": "同じ文章で最大約35%多くトークンを使う場合がある",
+              "tone": "warn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Bun 1.5、TypeScriptを機械語に事前コンパイル",
+      "published": "2026年12月18日",
+      "source": "Bun公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "TypeScriptのサーバーを、事前に機械語へ変換して速く起動",
+          "sub": "Bun 1.5（12/18）がbun compileを追加。型チェック・リンター・整形も内蔵"
+        },
+        {
+          "layout": "stats",
+          "heading": "Expressサーバーの起動時間",
+          "stats": [
+            {
+              "value": "78ms",
+              "label": "JIT（従来）"
+            },
+            {
+              "value": "22ms",
+              "label": "AOT（bun compile）"
+            }
+          ]
+        },
+        {
+          "layout": "code",
+          "heading": "1つのBunで、ツール一式",
+          "caption": "tscやESLint、Prettierを別に入れなくてよい",
+          "code": "bun compile ./server.ts  # 実行ファイル化\nbun check               # 型チェック\nbun lint                # 1,048ルール\nbun fmt                 # Prettier互換",
+          "note": "bun testはVitest形式のテストも、vitestなしで実行できる"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "bun compileを試す",
+              "then": "既定は本番モードで.envとbunfig.tomlを読まない",
+              "tone": "warn"
+            },
+            {
+              "when": "型のないコードやevalが多い",
+              "then": "JITより遅くなる場合がある。計測して判断",
+              "tone": "warn"
+            },
+            {
+              "when": "Bun.serve()やbun buildを使っている",
+              "then": "既定が本番モードに変わった。開発時の挙動を確認",
+              "tone": "action"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "infra",
+      "title": "GitHub Apps、Actionsのワークフローを資格情報として信頼",
+      "published": "2026年12月18日",
+      "source": "GitHub Changelog",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "GitHub Appの秘密鍵を、Actionsのシークレットに置かなくてよくなる",
+          "sub": "GitHubが12/18、ワークロードフェデレーションをパブリックプレビューで公開"
+        },
+        {
+          "layout": "steps",
+          "heading": "移行の手順",
+          "steps": [
+            "組織オーナーかアプリ管理者が、ワークロードフェデレーションポリシーを作る",
+            "ポリシーにリポジトリ・ワークフローファイル・ブランチ・イベント種別を指定",
+            "create-github-app-token v3.5.0以降で、private-keyを外しclient-idを渡す",
+            "全ワークフローの移行後、シークレットの秘密鍵を削除する"
+          ]
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "ワークフローの書き換え",
+          "before": {
+            "label": "従来（説明用の例）",
+            "code": "- uses: actions/create-github-app-token@v3\n  with:\n    client-id: ${{ vars.APP_ID }}\n    private-key: ${{ secrets.APP_KEY }}"
+          },
+          "after": {
+            "label": "OIDC（v3.5.0以降、説明用の例）",
+            "code": "# ジョブに付ける権限\npermissions:\n  id-token: write\n\n- uses: actions/create-github-app-token@v3\n  with:\n    client-id: ${{ vars.APP_ID }}"
+          },
+          "note": "変数名は説明用。private-keyを外す。トークンはtoken出力で後続ステップへ"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "Actionsでアプリの秘密鍵を使っている",
+              "then": "1つのワークフローから移行を試せる",
+              "tone": "action"
+            },
+            {
+              "when": "多くのワークフローやブランチで使う",
+              "then": "ポリシーは1アプリ最大10個。1ポリシー1ワークフロー",
+              "tone": "warn"
+            },
+            {
+              "when": "公開アプリや他組織で使っている",
+              "then": "プレビューの対象外。所有組織専用のプライベートアプリのみ",
+              "tone": "info"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Claude 5.6は料金据え置き。thinking無効化やtemperature指定はエラーに",
+      "Web: Bun 1.5のbun compileは起動とメモリで有利。evalなどは遅くなる場合あり",
+      "インフラ・DevOps: GitHub Appの秘密鍵をシークレットに置かずに済む仕組みが登場"
+    ],
+    "closing": "Claudeの新モデルに切り替える方は、まずコード内の指定を確認しましょう。"
+  }
+}
