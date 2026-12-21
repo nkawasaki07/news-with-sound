@@ -1,0 +1,86 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月21日（月）",
+  "subTheme": "セキュリティ",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "OpenAI、映像も同時に見る音声モデル「GPT-Live-1.2」を公開",
+      "published": "2026年12月18日",
+      "source": "OpenAI公式ブログ、The New Stack、AgentsCamp",
+      "pages": [
+        { "layout": "hero", "message": "聞く・話す・見るを同時にこなす音声AIを、APIで作れるようになった", "sub": "OpenAIが12/18、GPT-Live-1.2を公開。カメラや画面共有の映像を見ながら会話できる" },
+        { "layout": "stats", "heading": "APIの1分あたり料金（報道ベース）", "stats": [
+          { "value": "0.05ドル", "label": "音声のみ" },
+          { "value": "0.07ドル", "label": "映像あり" },
+          { "value": "0.02ドル", "label": "待機中" }
+        ] },
+        { "layout": "beforeAfter", "heading": "speech_eagernessで間合いを調整", "before": { "label": "値を下げる", "text": "相手が話し終えるまで待つ。語学学習などに向く" }, "after": { "label": "値を上げる", "text": "すばやく会話に入る。テンポのよいやり取りに向く" }, "note": "GPT-Live-1.2で加わった新しいパラメータ" },
+        { "layout": "impact", "heading": "自分に関係ある？", "rows": [
+          { "when": "音声エージェントに映像を足したい", "then": "音声と映像を1本のWebRTC接続で送れる", "tone": "info" },
+          { "when": "費用を見積もりたい", "then": "裏側のモデルとツールの利用料は別にかかる", "tone": "warn" },
+          { "when": "作業手順の確認に使いたい", "then": "飛ばした手順を完了と伝えることがある。人の確認を残す", "tone": "action" }
+        ] }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "キーボードショートカットの「TanStack Hotkeys」が1.0に",
+      "published": "2026年12月16日",
+      "source": "TanStack公式ブログ、TanStack公式ドキュメント",
+      "pages": [
+        { "layout": "hero", "message": "OSごとに違うショートカットを、1つの書き方で扱える", "sub": "TanStack Hotkeys 1.0（12/16）。APIが安定し、ReactやVueなどで使える" },
+        { "layout": "code", "heading": "Mod はMacでCmd、他ではCtrl", "caption": "1行で保存ショートカットを登録できる", "code": "import { useHotkey }\n  from '@tanstack/react-hotkeys'\n\nuseHotkey('Mod+S', () => saveDocument())", "note": "saveDocument は説明用の例。導入は npm install @tanstack/react-hotkeys" },
+        { "layout": "code", "heading": "Gの次にH、の連続入力も書ける", "caption": "キーを配列で並べ、待ち時間も指定できる", "code": "useHotkeys([\n  {\n    hotkey: ['G', 'H'],\n    callback: () => goHome(),\n    options: { timeout: 800 },\n  },\n])", "note": "goHome は説明用の例" },
+        { "layout": "impact", "heading": "自分に関係ある？", "rows": [
+          { "when": "ショートカットの多いアプリを作る", "then": "入力欄や日本語変換中の判定まで任せられる", "tone": "info" },
+          { "when": "1つ2つのキーだけ使いたい", "then": "gzipで約11.2kB。約1kBのtinykeysも候補になる", "tone": "warn" }
+        ] }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "security",
+      "title": "Node.js 26のJSON.parseに深刻な脆弱性、26.15.1で修正",
+      "published": "2026年12月17日",
+      "source": "Node.js公式ブログ、Cycode、Dynatrace",
+      "pages": [
+        { "layout": "hero", "message": "不正なJSONを送られるだけで、Node.js 26のサーバーが落ちる", "sub": "CVE-2026-143945。CVSS 9.8。条件がそろうと外部からコードを実行される恐れもある" },
+        { "layout": "code", "heading": "try-catchでは防げない", "caption": "例外が出た時点で、メモリはすでに壊れている", "code": "try {\n  JSON.parse(body)\n} catch (e) {\n  // エラーを受け止めても\n  // 壊れたメモリは元に戻らない\n}", "note": "説明用の例。フレームワークのJSONボディ解析も対象" },
+        { "layout": "steps", "heading": "対応は更新のみ、回避策はない", "steps": [ "node --version でバージョンを確認する", "26.15.0以前の26系なら、26.15.1へ更新する", "動いているNode.jsプロセスをすべて再起動する", "古いベースイメージのコンテナを再ビルドする" ] },
+        { "layout": "impact", "heading": "自分に関係ある？", "rows": [
+          { "when": "Node.js 26を使っている", "then": "12月9日の更新版26.15.0も対象。26.15.1へ上げる", "tone": "action" },
+          { "when": "nginxの後ろで動かしている", "then": "クラッシュは起こせるため、更新は必要", "tone": "warn" },
+          { "when": "Node.js 24や22を使っている", "then": "この脆弱性の影響は受けない", "tone": "info" }
+        ] }
+      ]
+    },
+    {
+      "number": 4,
+      "category": "security",
+      "title": "DrupalのJSON:APIに悪用中の脆弱性、非公開データが漏れる恐れ",
+      "published": "2026年12月16日",
+      "source": "Drupalセキュリティアドバイザリ、The Hacker News",
+      "pages": [
+        { "layout": "hero", "message": "Drupalの非公開データを、ログインなしで読まれる恐れがある", "sub": "CVE-2026-154269。JSON:APIの権限確認に不備。Drupalは悪用を確認済みと明言" },
+        { "layout": "points", "heading": "系列ごとの更新先", "points": [ "12.0系は 12.0.1 へ", "11.5系は 11.5.1、11.4系は 11.4.15 へ", "11.3以前の11系は修正なし。11.4.15以降へ上げる", "10.6系は 10.6.24 へ（サポート終了後の例外的な修正）" ] },
+        { "layout": "impact", "heading": "自分に関係ある？", "rows": [
+          { "when": "JSON:APIモジュールを使っている", "then": "すぐ修正版へ。11月の11.4.14では不十分", "tone": "action" },
+          { "when": "すぐに更新できない", "then": "モジュールを一時的に外す。依存するアプリは止まる", "tone": "warn" },
+          { "when": "JSON:APIを入れていない", "then": "この脆弱性の対象外", "tone": "info" }
+        ] }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: GPT-Live-1.2で、映像を見ながら話す音声エージェントを作れる",
+      "Web: TanStack Hotkeys 1.0でAPIが安定。OSの違いを任せられる",
+      "セキュリティ: Node.js 26は26.15.1へ、DrupalはJSON:APIの有無を確認"
+    ],
+    "closing": "Node.js 26をお使いの方は、今日のうちにバージョン確認を。"
+  }
+}
