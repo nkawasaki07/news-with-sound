@@ -1,0 +1,176 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月23日（水）",
+  "subTheme": "プログラミング言語",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Meta、30Bのオープンウェイトモデル「Muse Glimmer 1.5」を公開",
+      "published": "2026年12月18日",
+      "source": "Meta AI Research、gihyo.jp",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "30Bのマルチモーダルモデルが、Apache 2.0で手元のGPUやMacで動く",
+          "sub": "Metaが12/18にMuse Glimmer 1.5を公開。ローカル実行エンジンmuse-inferenceもOSS化"
+        },
+        {
+          "layout": "stats",
+          "heading": "4ビット版で収まるサイズ",
+          "stats": [
+            { "value": "30B", "label": "パラメータ（dense）" },
+            { "value": "22.1GiB", "label": "INT4の重み＋KVキャッシュ" },
+            { "value": "100万", "label": "32GBで扱えるトークン" }
+          ]
+        },
+        {
+          "layout": "stats",
+          "heading": "DeepSWE v1.1（Meta発表値）",
+          "stats": [
+            { "value": "4.4", "label": "Glimmer 1.0（high）" },
+            { "value": "74.1", "label": "Glimmer 1.5（xhigh）" }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "ローカルでコーディングエージェントを動かしたい", "then": "uv pip install muse-inference で導入し、serveでHTTPサーバーとして使う", "tone": "action" },
+            { "when": "ベンチマークで選びたい", "then": "数値はMeta発表値で、1.0と1.5は推論設定も違う。自分の用途で試す", "tone": "warn" },
+            { "when": "既存の推論基盤を使いたい", "then": "llama.cpp・ExecuTorch・vLLM・SGLangに対応", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "CSSだけでコードを色分けする実験的フォント「Geist Mono Highlight」",
+      "published": "2026年12月21日",
+      "source": "gihyo.jp、Geist Mono Highlight公式ページ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "フォントを指定するだけで、textareaのコードにも色が付く",
+          "sub": "VercelのShu Ding氏が12/21に公開した実験的カラーフォント。JavaScriptもタグも不要"
+        },
+        {
+          "layout": "steps",
+          "heading": "フォントの中で色を決める仕組み",
+          "steps": [
+            "Geist Monoに小型の字句解析モデルgpu-lexerを圧縮して埋め込む",
+            "組版のときにモデルがCPUで動き、キーワードや文字列などの役割を推測する",
+            "OpenTypeの字形切り替えとカラーフォントで、形はそのまま色だけ変える"
+          ]
+        },
+        {
+          "layout": "code",
+          "heading": "CSSで指定するだけ",
+          "caption": "WOFF2をスタイルシートの隣に置いて読み込む",
+          "code": "@font-face {\n  font-family: \"Geist Mono Highlight\";\n  src: url(GeistMonoHighlight.woff2);\n}\npre, code, textarea {\n  font-family: \"Geist Mono Highlight\";\n  font-kerning: none;\n  font-variation-settings: \"THME\" 1;\n  font-palette: light;\n}",
+          "note": "公式の記述例を短くしたもの。THMEは1〜6でテーマ、0で色なし"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "ブログやドキュメントのコード表示を軽くしたい", "then": "ハイライト用ライブラリなしで色分けを試せる", "tone": "info" },
+            { "when": "正確な色分けが必要", "then": "判定は推測で近似的。文章の単語をキーワードと誤認することもある", "tone": "warn" },
+            { "when": "Safariでも使いたい", "then": "テーマを混ぜるBlend版ではなく、標準のWOFF2を使う", "tone": "action" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "language",
+      "title": "Anthropic、実行ファイルまで正しさを証明する言語「Rattle」を研究プレビュー公開",
+      "published": "2026年12月17日",
+      "source": "Anthropic GitHubリポジトリ、gihyo.jp、Help Net Security",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "書いた契約どおりに動くことを、x86の実行ファイルまで数学的に証明する",
+          "sub": "AnthropicがRust風の言語Rattleを12/17にGitHubで公開。研究プレビューで本番利用は非推奨"
+        },
+        {
+          "layout": "steps",
+          "heading": "Rattleでの検証の流れ",
+          "steps": [
+            "関数に requires（事前条件）と ensures（事後条件）の契約を書く",
+            "コンパイラが証明すべき項目を作り、定型的なものは自動で証明する",
+            "残りは証明支援系AnTTで開発者（やAI）が証明する",
+            "検証済みのバックエンドが、意味を保ったままx86-64 Linuxの実行ファイルを出力する"
+          ]
+        },
+        {
+          "layout": "stats",
+          "heading": "検証済みzlib展開の速度（MiB/s、予備値）",
+          "stats": [
+            { "value": "1,179", "label": "libdeflate 1.26" },
+            { "value": "1,880", "label": "Rattle高速版（検証済み）" }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "形式検証に興味がある", "then": "Apache 2.0で公開。x86-64 Linux環境で試せる", "tone": "info" },
+            { "when": "製品に使いたい", "then": "保守されず監査も未実施。本番や信頼できないコードの検証には使わない", "tone": "warn" },
+            { "when": "速度の数値を見る", "then": "Zen 5向けに調整したAnthropicの予備測定の値", "tone": "warn" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "category": "language",
+      "title": "MCPの公式Swift SDKが1.0に到達、Tier 1 SDKへ",
+      "published": "2026年12月17日",
+      "source": "Model Context Protocol Blog、Swift.org",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "SwiftでMCPサーバーやクライアントを作るための公式SDKが1.0になった",
+          "sub": "12/17に1.0.0を公開しTier 1に認定。10月からAppleが保守に参加している"
+        },
+        {
+          "layout": "points",
+          "heading": "1.0でそろったこと",
+          "points": [
+            "2026-07-28版のMCP仕様に完全対応",
+            "適合テストのTier 1対象項目にすべて合格",
+            "2024-11-05〜2025-11-25版のクライアントとも接続できる",
+            "旧HTTP+SSEトランスポートは非対応"
+          ]
+        },
+        {
+          "layout": "code",
+          "heading": "Package.swiftに追加",
+          "caption": "依存関係に1.0.0以降を指定する",
+          "code": ".package(\n  url: \"https://github.com/\"\n     + \"modelcontextprotocol/swift-sdk.git\",\n  from: \"1.0.0\"\n)",
+          "note": "公式の記述を表示用に折り返したもの。実際はURLを1つの文字列で書く"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "0.12系を使っている", "then": "コード修正が必要。リポジトリの移行ガイドを確認する", "tone": "action" },
+            { "when": "macOS 15・iOS 18より古い環境を支える", "then": "0.12系にとどまるよう案内されている", "tone": "warn" },
+            { "when": "これから始める", "then": "Swift 6.2.3以降（Xcode 26.2）とLinuxかApple環境を用意", "tone": "info" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Muse Glimmer 1.5は24〜32GBで動くApache 2.0の30Bモデル。ベンチはMeta発表値",
+      "Web: Geist Mono HighlightはCSSでフォントを指定するだけでコードを色分けする実験作",
+      "プログラミング言語: Rattleは実行ファイルまで証明する研究用言語、MCPのSwift SDKは1.0でTier 1へ"
+    ],
+    "closing": "AIが書くコードの正しさをどう保証するか、注目の流れが見えた一日でした。"
+  }
+}
