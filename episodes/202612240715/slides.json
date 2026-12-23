@@ -1,0 +1,142 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月24日（木）",
+  "subTheme": "モバイル・デスクトップ",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Mistral AI、音声AI「Voxtral 3.1」の4モデルをパブリックプレビュー公開",
+      "published": "2026年12月21日",
+      "source": "Mistral AI公式リリースノート、TestingCatalog",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "文字起こしと音声合成の新モデル4種を、APIですぐ試せるようになった",
+          "sub": "Mistral AIが12/21、Voxtral 3.1をMistral APIとAI Studioでパブリックプレビュー公開"
+        },
+        {
+          "layout": "stats",
+          "heading": "料金と対応言語",
+          "stats": [
+            { "value": "0.0035ドル", "label": "文字起こし1分あたり（Mini）" },
+            { "value": "54言語", "label": "オフライン文字起こし" },
+            { "value": "39言語", "label": "音声合成（TTS）" }
+          ]
+        },
+        {
+          "layout": "points",
+          "heading": "3.1で増えたこと",
+          "points": [
+            "広東語に対応し、APIで最大2GBの音声ファイルを受け付ける",
+            "候補言語を2〜5個指定して、言語を固定できる",
+            "TTSのプリセットの声は43種類。ポーズタグも使える",
+            "リアルタイム版は話し終わりから最短200ミリ秒で返す（発表元の値）"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "会議や通話を文字起こししている", "then": "voxtral-mini-transcribe-3-1で料金と精度を比べてみる", "tone": "info" },
+            { "when": "音声エージェントを作っている", "then": "リアルタイム版とTTSを組み合わせて試せる", "tone": "info" },
+            { "when": "性能の数字で選びたい", "then": "誤り37%減などはMistralの発表値。自分の音声で検証を", "tone": "warn" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Svelte 5.62と5.63公開、use:アクションやclass:ディレクティブなど旧構文を非推奨に",
+      "published": "2026年12月19日",
+      "source": "Svelte GitHub Releases、CHANGELOG",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Svelte 4時代の書き方に、非推奨の警告が出るようになった",
+          "sub": "Svelte 5.62（12/19）でuse:やclass:、レガシーモードが非推奨に。5.63（12/20）も公開"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "書き換えはこの2パターン",
+          "before": {
+            "label": "非推奨の書き方",
+            "code": "<div use:tooltip>…</div>\n\n<li class:active={isActive}>"
+          },
+          "after": {
+            "label": "推奨の書き方",
+            "code": "<div {@attach fromAction(tooltip)}>…</div>\n\n<li class={{ active: isActive }}>"
+          },
+          "note": "fromAction は svelte/attachments から読み込む。tooltip・isActive は説明用の例"
+        },
+        {
+          "layout": "points",
+          "heading": "一緒に入った新機能",
+          "points": [
+            "毎フレーム処理を走らせる onAnimationFrame（5.62）",
+            "計算されたクラスフィールドで $state・$derived が使える（5.62）",
+            "深いリアクティブ状態を明示する $state.deep・$derived.deep（5.63）"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "警告をエラー扱いにするCIを使っている", "then": "5.62に上げるとビルドが失敗する。先に書き換える", "tone": "action" },
+            { "when": "use:やclass:を多用している", "then": "今は動く。アタッチメントとclass属性へ順次移行", "tone": "warn" },
+            { "when": "すでにルーンで書いている", "then": "影響は小さい。新機能の$state.deepを試せる", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "mobile",
+      "title": "Android、GCの起動方式を「時間ベース」に変更、Android 18から既定に",
+      "published": "2026年12月17日",
+      "source": "Android Developers Blog",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Androidのガベージコレクションが、不要メモリの量×時間で動くようになる",
+          "sub": "Googleが12/17に解説。Android 17で任意機能、Android 18から全アプリで既定の予定"
+        },
+        {
+          "layout": "timeline",
+          "heading": "展開スケジュール",
+          "events": [
+            { "when": "Android 17", "what": "任意機能として追加。Pixelでは有効" },
+            { "when": "Android 18", "what": "targetSDKに関係なく全アプリで既定に", "current": true }
+          ]
+        },
+        {
+          "layout": "stats",
+          "heading": "GCのCPU使用（Googleのシミュレーション）",
+          "stats": [
+            { "value": "0.0779コア", "label": "以前（利用率ベース）" },
+            { "value": "0.0332コア", "label": "時間ベース" }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "System.gc()を呼んでいる", "then": "高コストなGCになるので削除を検討する", "tone": "action" },
+            { "when": "totalMemory()でGCを予測している", "then": "値の意味が変わる。使用量の計算には引き続き使える", "tone": "warn" },
+            { "when": "メモリの割り当てが多い", "then": "PerfettoのART Allocation Profilingで特定する", "tone": "info" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Voxtral 3.1で、1分0.0035ドルからの文字起こしと39言語のTTSが使える",
+      "Web: Svelte 5.62でuse:やclass:が非推奨に。警告をエラー扱いにするCIは要確認",
+      "モバイル・デスクトップ: Android 18からGCが時間ベースに。System.gc()を見直そう"
+    ],
+    "closing": "Svelteを使っている方は、アップデート前にCIの警告設定を確認しておきましょう。"
+  }
+}
