@@ -1,0 +1,161 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月25日（金）",
+  "subTheme": "セキュリティ",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Codex CLI 0.180.0、codex execで推論の深さなどを指定可能に",
+      "published": "2026年12月23日",
+      "source": "OpenAI ChatGPT & Codex changelog",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Codexの推論の深さを、コマンド1回ごとに指定できるようになった",
+          "sub": "OpenAIが12/23、Codex CLI 0.180.0を公開。codex execとcodex reviewに--effortを追加"
+        },
+        {
+          "layout": "points",
+          "heading": "codex execで実行ごとに切り替えられるもの",
+          "points": [
+            "--effort（推論の深さ）と --verbosity、--reasoning-summary",
+            "--service-tier（サービスの階層）",
+            "--approvals-reviewer（承認を判断するレビュー役）と --web-search",
+            "メモリ読み込みの有無も実行ごとに制御できる"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "CIでcodex execを動かしている", "then": "設定ファイルを触らず、ジョブごとに推論の深さを変えられる", "tone": "action" },
+            { "when": "オプションの値を知りたい", "then": "変更履歴に値の記載はない。codex exec --help で確認する", "tone": "warn" },
+            { "when": "まず試したい", "then": "npm install -g @openai/codex@0.180.0", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "TypeScriptのRust移植「tsrs」、初の安定版7.1を公開",
+      "published": "2026年12月18日",
+      "source": "Oxc公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Rust製のTypeScript型チェッカーtsrsが、初の安定版になった",
+          "sub": "CloudflareとVoidZeroが12/18にtsrs 7.1を公開。公式TypeScript 7.1と比べた速さは開発元の測定値"
+        },
+        {
+          "layout": "stats",
+          "heading": "TypeScript 7.1との比較（開発元の測定）",
+          "stats": [
+            { "value": "1.3〜3.0倍", "label": "型チェックの速さ（既定）" },
+            { "value": "1.4〜5.1倍", "label": "--fast を付けた場合" },
+            { "value": "49〜61%", "label": "ピークメモリの削減" }
+          ]
+        },
+        {
+          "layout": "stats",
+          "heading": "Owner.comの型チェック時間（3万7000ファイル）",
+          "stats": [
+            { "value": "80秒", "label": "以前" },
+            { "value": "7秒", "label": "tsrs導入後" }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "大きなプロジェクトで型チェックが遅い", "then": "npm add -D tsrs のあと、既存のtsconfigのまま tsrs --noEmit", "tone": "action" },
+            { "when": "Oxlintで型認識リントを使っている", "then": "Oxlint 1.92.0以降はtsrsを入れると自動で使う", "tone": "info" },
+            { "when": "速度の数字で選びたい", "then": "数値は開発元の発表値。自分のリポジトリで測って判断する", "tone": "warn" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "security",
+      "title": "Grafanaに重大な脆弱性、閲覧権限だけでサーバーを壊せる恐れ",
+      "published": "2026年12月22日",
+      "source": "Grafana Labs セキュリティアドバイザリ、The Hacker News",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Grafanaの閲覧者権限だけで、サーバーのメモリを壊せる脆弱性",
+          "sub": "CVE-2026-142621（CVSS 9.2）。SQL Expressionsの競合状態が原因で、Grafana Labsが12/22に公表"
+        },
+        {
+          "layout": "points",
+          "heading": "誰が攻撃できて、どこが危ないか",
+          "points": [
+            "閲覧者（Viewer）ロールだけで攻撃できる",
+            "匿名でViewerを許可していれば、未ログインでも狙える",
+            "13.1.0からSQL Expressionsが既定で有効",
+            "停止に加え、Grafanaのプロセス権限でのコード実行の恐れ"
+          ]
+        },
+        {
+          "layout": "code",
+          "heading": "すぐ更新できないときの回避策",
+          "caption": "設定ファイルでSQL Expressionsを無効にする",
+          "code": "[feature_toggles]\nsqlExpressions = false",
+          "note": "パネル・アラートがSQL Expressionsに依存している場合は動かなくなる"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "Grafana 13.1系を自前で運用", "then": "既定で影響を受ける。修正版へ更新する", "tone": "action" },
+            { "when": "12.1〜12.3系を使っている", "then": "修正は出ていない（サポート切れ）。新しい系列へ移行する", "tone": "warn" },
+            { "when": "匿名アクセスを有効にしている", "then": "未ログインでも狙える。無効化も検討する", "tone": "warn" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "category": "security",
+      "title": "ServiceNowの悪用済み脆弱性、CISAが緊急対応を指示",
+      "published": "2026年12月23日",
+      "source": "SecurityWeek、The Hacker News",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "ServiceNowで、認証なしにコードを実行できる脆弱性が悪用されていた",
+          "sub": "CVE-2026-138442（CVSS 9.3）。スクリプトサンドボックスを抜け出せる。修正前から攻撃を確認"
+        },
+        {
+          "layout": "timeline",
+          "heading": "対応の流れ",
+          "events": [
+            { "when": "修正前", "what": "ServiceNowが限定的な悪用を検知" },
+            { "when": "12月22日", "what": "CISAが悪用済み脆弱性一覧（KEV）に追加" },
+            { "when": "12月25日", "what": "米連邦機関の対応期限", "current": true }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "ServiceNowのホスト型を使っている", "then": "ServiceNow側で修正済み", "tone": "info" },
+            { "when": "自社でホストしている", "then": "Zurich・Australia・Brazilの修正パッチをすぐ適用", "tone": "action" },
+            { "when": "侵入されていないか気になる", "then": "攻撃の開始時期や被害規模は非公表。ログを確認する", "tone": "warn" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Codex CLI 0.180.0で、codex execの推論の深さを実行ごとに指定できる",
+      "Web: tsrs 7.1が初の安定版。tsrs --noEmit で既存プロジェクトのまま試せる",
+      "セキュリティ: Grafana 13.1系は既定で影響。ServiceNowの自社ホスト型は即パッチを"
+    ],
+    "closing": "年末休みの前に、Grafanaのバージョンと匿名アクセス設定を確認しましょう。"
+  }
+}
