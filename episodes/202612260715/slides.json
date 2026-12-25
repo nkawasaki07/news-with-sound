@@ -1,0 +1,180 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月26日（土）",
+  "subTheme": "インフラ・DevOps",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "テンセント、オープンウェイトの軽量モデル「Hy4.1 flash」を公開",
+      "published": "2026年12月24日",
+      "source": "Hugging Face モデルカード、OpenRouter、fosspost",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "100万トークン文脈の軽量モデルが、料金据え置きで性能アップ",
+          "sub": "テンセントが12/24にHy4.1 flashを公開。重みもHugging Faceで配布"
+        },
+        {
+          "layout": "stats",
+          "heading": "モデルの規模",
+          "stats": [
+            {
+              "value": "220B",
+              "label": "総パラメータ"
+            },
+            {
+              "value": "12B",
+              "label": "1トークンで動く分（MoE）"
+            },
+            {
+              "value": "100万",
+              "label": "トークンの文脈長"
+            }
+          ]
+        },
+        {
+          "layout": "stats",
+          "heading": "パソコン操作（OSWorld 2.1）",
+          "stats": [
+            {
+              "value": "74.9%",
+              "label": "成功率（テンセント発表値）"
+            },
+            {
+              "value": "6.8ポイント",
+              "label": "前版からの向上"
+            }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "安いAPIでエージェントを動かしたい",
+              "then": "入力100万トークン0.5元・出力2元。Hy4 flashと同額",
+              "tone": "info"
+            },
+            {
+              "when": "商用で重みを使いたい",
+              "then": "Tencent Hy Licenseを確認。Apache 2.0ではない",
+              "tone": "warn"
+            },
+            {
+              "when": "手元のGPUで動かしたい",
+              "then": "INT4版でも約215.4GB。vLLM・SGLangでの運用が前提",
+              "tone": "warn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Vite 8.5ベータ、import attributesでテキストやバイト列を直接読み込み",
+      "published": "2026年12月24日",
+      "source": "Vite GitHub Releases",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "import文に with を付けるだけで、テキストもバイト列も読み込める",
+          "sub": "Viteが12/24に8.5.0-beta.0を公開。import attributesに実験的に対応"
+        },
+        {
+          "layout": "code",
+          "heading": "まず設定で有効にする",
+          "caption": "実験的機能なので、明示的にオンにする",
+          "code": "// vite.config.js\nexport default defineConfig({\n  experimental: { importAttributes: true },\n})",
+          "note": "glob importや動的importでも with を指定できる"
+        },
+        {
+          "layout": "code",
+          "heading": "type で読み込み方を選ぶ",
+          "caption": "text は文字列、bytes は Uint8Array",
+          "code": "import text from './messages/en.txt'\n  with { type: 'text' }\n\nimport bin from './data.bin'\n  with { type: 'bytes' }",
+          "note": "data.bin は説明用の例。どちらも default export で受け取る"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": ".wasm?init で WebAssembly を読み込んでいる",
+              "then": "非推奨になった。source phase importsへの移行を検討",
+              "tone": "action"
+            },
+            {
+              "when": "Sass を使っている",
+              "then": "Sass v2に対応した",
+              "tone": "info"
+            },
+            {
+              "when": "正式版を待つ",
+              "then": "ベータ版。リリースノート上の破壊的変更はなし",
+              "tone": "info"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "infra",
+      "title": "GKEの新しいクラスタ、コントロールプレーンへの接続がDNS方式が既定に",
+      "published": "2026年12月22日",
+      "source": "GKEリリースノート",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "GKE 1.38の新規クラスタは、IPではなくDNS名で接続するのが標準に",
+          "sub": "Google Cloudが12/22にGKEの既定値を変更。既存クラスタは影響なし"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "接続方式の指定なしで作ると",
+          "before": {
+            "label": "変更前",
+            "text": "IPベースのアクセスが有効。接続先はIPv4アドレス"
+          },
+          "after": {
+            "label": "変更後（1.38以降）",
+            "text": "DNSエンドポイントが有効、IPアクセスは無効。接続先は *.gke.goog"
+          },
+          "note": "GKE公式リリースノートより。コンソールでは全バージョンの新規作成で「DNSでアクセス」が既定"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "クラスタ作成をスクリプトで自動化している",
+              "then": "IPアドレス前提の設定やファイアウォールルールを点検",
+              "tone": "action"
+            },
+            {
+              "when": "DNSで接続したい",
+              "then": "IAM権限 container.clusters.connect が必要",
+              "tone": "warn"
+            },
+            {
+              "when": "Terraformで管理している",
+              "then": "terraform-provider-google 8.13.0以降でこの既定値になる",
+              "tone": "info"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Hy4.1 flashは料金据え置きで性能向上。独自ライセンスとメモリ要件に注意",
+      "Web: Vite 8.5ベータでimport attributesを試せる。text と bytes を確認",
+      "インフラ・DevOps: GKE 1.38の新規クラスタはDNS接続が既定。自動化のIP前提を点検"
+    ],
+    "closing": "年末の落ち着いた時期に、来年のアップグレードへの備えを。"
+  }
+}
