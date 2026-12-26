@@ -1,0 +1,198 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月27日（日）",
+  "subTheme": "プログラミング言語",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Moonshot AI、初の軽量モデル「Kimi K3.2 Flash」を発表",
+      "published": "2026年12月22日",
+      "source": "Moonshot AI公式ブログ、TestingCatalog、CellCog",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "100万トークン文脈の軽量モデルを、出力単価約8分の1で",
+          "sub": "Moonshot AIが12/22に発表。アプリとKimi Codeで提供中、APIと重みは今後数週間"
+        },
+        {
+          "layout": "stats",
+          "heading": "予告されたAPI料金（100万トークンあたり）",
+          "stats": [
+            {
+              "value": "$0.30",
+              "label": "入力"
+            },
+            {
+              "value": "$1.20",
+              "label": "出力"
+            },
+            {
+              "value": "$0.006",
+              "label": "キャッシュ済み入力"
+            }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "安いモデルでエージェントを回したい",
+              "then": "API公開待ち。今はKimi Codeの /model で試せる",
+              "tone": "info"
+            },
+            {
+              "when": "性能で選びたい",
+              "then": "AA指標43はK3.1 Proと同点。難しいタスクはProが上と発表元",
+              "tone": "warn"
+            },
+            {
+              "when": "エージェントにファイル操作を任せる",
+              "then": "範囲外を探索することがある。サンドボックスと権限設定を",
+              "tone": "action"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "新しいReactフレームワーク「Vessel」がアルファ版で登場",
+      "published": "2026年12月27日",
+      "source": "Sulat AI & Tech News",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "JavaScriptは、必要なページの必要な部品にだけ送る",
+          "sub": "MintlifyのHan Wang氏が12/26に発表したReactフレームワーク（vessel-react、MIT）"
+        },
+        {
+          "layout": "points",
+          "heading": "ページごとに配信を変える",
+          "points": [
+            "読むだけのページはJavaScriptを送らない",
+            "ボタン1つのページは、そのボタンだけにReactを使う",
+            "action関数で、JavaScriptなしでもフォーム送信が動く",
+            "既定はBlood製サーバー、--engine node でNode.js単独も可"
+          ]
+        },
+        {
+          "layout": "stats",
+          "heading": "小さいページの応答時間（レビュー筆者の測定）",
+          "stats": [
+            {
+              "value": "3.11ms",
+              "label": "Vessel"
+            },
+            {
+              "value": "8.65ms",
+              "label": "SvelteKit"
+            },
+            {
+              "value": "73.89ms",
+              "label": "Next.js App Router"
+            }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "副業や社内ツールで試したい",
+              "then": "npm の vessel-react を使う。無関係の vesseljs と混同しない",
+              "tone": "info"
+            },
+            {
+              "when": "本番サイトを移したい",
+              "then": "まだ0.2.0-alpha.18。Bloodサーバーは同時256接続までと注意",
+              "tone": "warn"
+            },
+            {
+              "when": "速さの数字を判断材料にしたい",
+              "then": "単純な模擬アプリでの測定値。データ待ちありでは差は約3倍に縮む",
+              "tone": "warn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "language",
+      "title": "Ruby 4.1.0が正式リリース、ZJITが本番対応に",
+      "published": "2026年12月25日",
+      "source": "ruby-lang.org、Code With Rails、MLQ.ai",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Ruby 4.1.0公開。新JITのZJITが本番で使えるようになった",
+          "sub": "12/25の恒例クリスマスリリース。メモリ削減やポスト量子暗号にも対応"
+        },
+        {
+          "layout": "stats",
+          "heading": "数字で見るRuby 4.1",
+          "stats": [
+            {
+              "value": "30/49",
+              "label": "ZJITがYJITより速いベンチ"
+            },
+            {
+              "value": "96MB",
+              "label": "railsbenchのメモリ"
+            },
+            {
+              "value": "16%",
+              "label": "Ruby 4.0比のメモリ削減"
+            }
+          ]
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "Symbol#to_s が凍結された文字列に",
+          "before": {
+            "label": "Ruby 4.0まで（説明用の例）",
+            "code": "s = :name.to_s\ns << \"_id\"\n# => \"name_id\""
+          },
+          "after": {
+            "label": "Ruby 4.1（説明用の例）",
+            "code": "s = :name.to_s\ns << \"_id\"\n# => FrozenError"
+          },
+          "note": "書き換えるなら :name.to_s.dup のように複製する（コードは説明用の例）"
+        },
+        {
+          "layout": "impact",
+          "heading": "アップグレード前のチェック",
+          "rows": [
+            {
+              "when": "Symbol#to_s や Regexp.new の結果を書き換えている",
+              "then": "FrozenErrorになる。dupで複製してから変更する",
+              "tone": "action"
+            },
+            {
+              "when": "tsort・prism を require している",
+              "then": "Gemfileへの追加が必要",
+              "tone": "action"
+            },
+            {
+              "when": "ZJITを試したい",
+              "then": "YJITを無効にし RubyVM::ZJIT.enable。ウォームアップは長め",
+              "tone": "info"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Kimi K3.2 Flashは安価で100万トークン文脈。APIと重みの公開待ち",
+      "Web: VesselはJavaScriptを必要な場所だけに送る新発想。まだアルファ版",
+      "プログラミング言語: Ruby 4.1.0はZJITとメモリ削減が目玉。Symbol#to_sの凍結に注意"
+    ],
+    "closing": "年明けのアップグレード計画に、Ruby 4.1の互換性チェックを。"
+  }
+}
