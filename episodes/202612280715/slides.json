@@ -1,0 +1,137 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月28日（月）",
+  "subTheme": "セキュリティ",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Z.ai、GLM-5.4のオープンウェイトを公開",
+      "published": "2026年12月24日",
+      "source": "gihyo.jp、Hugging Faceモデルカード",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "754BのGLM-5.4を、重みごと手元で動かせるようになった",
+          "sub": "Z.aiが12/23にHugging Faceで公開。11月はZ.aiのサービス内だけで先行提供していた"
+        },
+        {
+          "layout": "stats",
+          "heading": "同じ層を2回まわす「ループ」構造",
+          "stats": [
+            { "value": "754B", "label": "総パラメータ" },
+            { "value": "28層", "label": "重みを共有して2回ループ" },
+            { "value": "10〜14%", "label": "推論トークンの削減（30B実験）" }
+          ]
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "使い方がこう変わる",
+          "before": { "label": "11月（先行提供時）", "text": "Z.aiのサービス内でのみ利用できた" },
+          "after": { "label": "12月23日以降", "text": "重みをダウンロードし、SGLangやvLLMで自前運用できる" },
+          "note": "TokenSpeedとHugging Face Transformersにも対応"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "自社サーバーで大型モデルを動かしたい", "then": "vLLMやSGLangで試せる。754Bなので大規模GPU環境が前提", "tone": "info" },
+            { "when": "モデルをAPIとして提供する事業者", "then": "年間売上10億ドル超ならZ.aiの安全審査が必要", "tone": "warn" },
+            { "when": "効率の数字で選びたい", "then": "速度や削減率はZ.aiの発表値。長考ループへの注意も公式が明記", "tone": "warn" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "IETFがRFC 10095を公開、認証付きAPIは「HTTPSへ転送せず403」",
+      "published": "2026年12月21日",
+      "source": "RFC Editor、IETF HTTPAPI WG",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "認証付きAPIへのhttp://アクセスは、転送せず403で拒否する",
+          "sub": "IETFが12/21、ベストプラクティスRFC 10095（BCP 249）を公開"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "転送した時点で、トークンは漏れている",
+          "before": { "label": "よくある運用", "text": "http://への認証付きAPI呼び出しを301でhttps://へ転送" },
+          "after": { "label": "RFC 10095の推奨", "text": "403を返し、届いたトークンを失効させる" },
+          "note": "人がブラウザで開くページのリダイレクトはこれまで通りでよい"
+        },
+        {
+          "layout": "points",
+          "heading": "サーバーとクライアントの決まりごと",
+          "points": [
+            "有効でも無効でも同じ応答を返す（MUST）",
+            "平文で届いたAPIキーやトークンは直ちに失効（SHOULD）",
+            "HSTSとHTTPS DNSレコードを併用。80番ポートは閉じてもよい",
+            "クライアントはAuthorizationヘッダーを平文で送らない（MUST NOT）"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "APIを公開している", "then": "80番ポートで認証付きリクエストにどう応答しているか確認する", "tone": "action" },
+            { "when": "失効処理を入れる", "then": "総当たり対策のレート制限が必須（MUST）", "tone": "warn" },
+            { "when": "APIクライアントを作っている", "then": "明示的な指定がない限りHTTPSだけで通信する", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "security",
+      "title": "Debianのanacronに1年潜んだrootバックドア（CVE-2026-159651）",
+      "published": "2026年12月25日",
+      "source": "Tenable、Debianセキュリティトラッカー、Security Affairs",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "定番ツールanacronに、root権限で動くバックドアが仕込まれていた",
+          "sub": "Google Securityが12/24に公表。対象はDebian版anacron 2.3-46〜2.3-53"
+        },
+        {
+          "layout": "timeline",
+          "heading": "1年間、気づかれなかった",
+          "events": [
+            { "when": "2025年11月", "what": "貢献者が自分で起票した要望に自作パッチを出す" },
+            { "when": "2025年12月", "what": "2.3-46に混入" },
+            { "when": "2026年10月15日", "what": "Ubuntu 26.10に既定で同梱" },
+            { "when": "2026年12月24日", "what": "Google Securityが公表", "current": true }
+          ]
+        },
+        {
+          "layout": "points",
+          "heading": "仕掛けのしくみ",
+          "points": [
+            "/tmpにちょうど4KBの特定ファイルがあれば中身をrootで実行",
+            "照合用のSHA-256はエラーメッセージの文字列に隠されていた",
+            "ログに痕跡を残さない作り。CVSSは7.0でローカルアクセスが前提"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "Debian testing・unstable、Kaliを使用", "then": "2.3-53.1へ更新する", "tone": "action" },
+            { "when": "Ubuntu 26.10を使用", "then": "2.3-50ubuntu1.1（USN-9926-1）へ更新する", "tone": "action" },
+            { "when": "Debian 12・13、Ubuntu LTSを使用", "then": "対象外。apt-cache policy anacronで念のため確認", "tone": "info" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: GLM-5.4（754B）の重みが公開。ライセンス条件と発表値である点を確認",
+      "Web: 認証付きAPIは「HTTPSへ転送」でなく「403＋失効」がRFC 10095の推奨",
+      "セキュリティ: anacronのバックドア。Debian testing系やUbuntu 26.10はすぐ更新"
+    ],
+    "closing": "年末年始も、パッケージ更新と設定の見直しだけは忘れずに。"
+  }
+}
