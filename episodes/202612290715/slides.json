@@ -1,0 +1,141 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月29日（火）",
+  "subTheme": "インフラ・DevOps",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Ant Group、Ling-3.3-flashをMITライセンスで公開",
+      "published": "2026年12月25日",
+      "source": "Hugging Faceモデルカード、pasqualepillitteri.it",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "100万トークン・動画入力の大型モデルを、MITライセンスで自前運用できる",
+          "sub": "Ant GroupのinclusionAIが12/25、Ling-3.3-flashをHugging Faceで公開"
+        },
+        {
+          "layout": "stats",
+          "heading": "モデルの規模",
+          "stats": [
+            { "value": "560B", "label": "総パラメータ" },
+            { "value": "25B", "label": "1トークンで動く分（MoE）" },
+            { "value": "100万", "label": "トークンの文脈長" }
+          ]
+        },
+        {
+          "layout": "stats",
+          "heading": "Artificial Analysis指数",
+          "stats": [
+            { "value": "30", "label": "Ling-3.2-flash" },
+            { "value": "41", "label": "Ling-3.3-flash" }
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "手元で動かしたい", "then": "141GB級GPU 8枚かGB300 4枚が目安。重みは約567GB（報道）", "tone": "warn" },
+            { "when": "APIで手軽に使いたい", "then": "API料金はまだ公表されていない。当面は自前でホストする", "tone": "info" },
+            { "when": "性能で選びたい", "then": "指数や幻覚率はinclusionAIの発表値。自分の用途で比べる", "tone": "warn" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "SvelteKitのライブラリ作成ツール、@sveltejs/package 4.0.0公開",
+      "published": "2026年12月22日",
+      "source": "SvelteKit GitHub Releases、Releasebot",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Svelteライブラリの出力が dist/src と dist/types に分かれた",
+          "sub": "svelte-packageのメジャー版4.0.0が12/22公開。ライブラリ作者はexportsの修正が必要"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "package.json の exports が変わる",
+          "before": {
+            "label": "3.x の出力先（説明用の例）",
+            "code": "\".\": {\n  \"types\": \"./dist/index.d.ts\",\n  \"svelte\": \"./dist/index.js\"\n}"
+          },
+          "after": {
+            "label": "4.0 の出力先（説明用の例）",
+            "code": "\".\": {\n  \"types\": \"./dist/types/index.d.ts\",\n  \"svelte\": \"./dist/src/index.js\"\n}"
+          },
+          "note": "実行用は dist/src、型定義は dist/types。パスは説明用の例"
+        },
+        {
+          "layout": "points",
+          "heading": "4.0で必須になる環境と廃止されたもの",
+          "points": [
+            "Node.js ^24.22.0 か 26.9.0 以降、Svelte 5以降、TypeScript 7.1以降",
+            "旧来のトップレベル svelte フィールドは見ない。exports の svelte 条件だけ",
+            "files.lib・alias設定は無視。--input とサブパスimportを使う",
+            "プリプロセッサーは廃止。.svelte はimport書き換えのみでコピー"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "Svelteの部品ライブラリを公開している", "then": "exportsのパスを dist/src・dist/types に合わせて直す", "tone": "action" },
+            { "when": "プリプロセッサーやaliasに頼っている", "then": "4.0では使えない。--input とサブパスimportへ移行", "tone": "warn" },
+            { "when": "SvelteKitアプリを作っている", "then": "同日のSvelteKit 3.7.0でenhanceをアタッチメントとして使える", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "infra",
+      "title": "Kubernetes 1.38、Pod単位のPID上限がアルファに",
+      "published": "2026年12月23日",
+      "source": "Kubernetes公式ブログ、KEP-6063",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "プロセス数の上限を、Podごとに決められるようになった",
+          "sub": "1.38のアルファ機能。公式ブログが12/23に解説。機能ゲートPerPodPIDLimitで有効化"
+        },
+        {
+          "layout": "code",
+          "heading": "Podの定義に pids の上限を書く",
+          "caption": "エージェント用Podのプロセス数を512までに絞る",
+          "code": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: agent-sandbox\nspec:\n  resources:\n    limits:\n      pids: \"512\"\n  containers:\n  - name: agent",
+          "note": "公式ブログの例から一部省略。requests の指定はAPIサーバーが拒否する"
+        },
+        {
+          "layout": "points",
+          "heading": "効くのは、Podとノードの小さい方",
+          "points": [
+            "kubeletのpodPidsLimit（ノード一律の上限）と、Podの値の小さい方が適用される",
+            "信頼できないPodは厳しく絞り、監視やログ収集のPodには余裕を持たせられる",
+            "対象はcgroup v2のLinuxのみ。コンテナ単位の上限は対象外"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "AIエージェントや外部コードをPodで動かす", "then": "PIDを絞ってフォーク爆弾からノードを守れる", "tone": "info" },
+            { "when": "すぐ本番で使いたい", "then": "アルファで既定は無効。まず検証クラスタでゲートを有効化", "tone": "warn" },
+            { "when": "cgroup v1のノードが残っている", "then": "対象外。cgroup v2への移行が前提", "tone": "action" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Ling-3.3-flashがMITで公開。GPU 8枚級が前提で、性能値は発表元の数字",
+      "Web: @sveltejs/package 4.0で出力が分かれた。ライブラリ作者はexportsの見直しを",
+      "インフラ・DevOps: PodごとのPID上限がアルファに。まずは検証環境で試す"
+    ],
+    "closing": "年の瀬も、新機能はまず検証環境から。良い一日を"
+  }
+}
