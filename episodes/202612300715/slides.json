@@ -1,0 +1,182 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月30日（水）",
+  "subTheme": "プログラミング言語",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "国立情報学研究所、日本語に強い推論モデル「LLM-jp-4.2 8B」を公開",
+      "published": "2026年12月25日",
+      "source": "XenoSpectrum、国立情報学研究所 大規模言語モデル研究開発センター",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "日本語に強い8Bの推論モデルが、Apache 2.0で手元に置けるようになった",
+          "sub": "国立情報学研究所のLLMCが12/25公開。事後学習だけを作り直し、強化学習を追加"
+        },
+        {
+          "layout": "stats",
+          "heading": "5分野の総合スコア（LLMC評価）",
+          "stats": [
+            {
+              "value": "55.5",
+              "label": "LLM-jp-4.1 8B"
+            },
+            {
+              "value": "67.1",
+              "label": "LLM-jp-4.2 8B"
+            }
+          ]
+        },
+        {
+          "layout": "points",
+          "heading": "得意と不得意がはっきり",
+          "points": [
+            "10B未満の8モデル中、日本語の評価は68.5で首位",
+            "日本語の指示追従（M-IFEval JA）は85.4",
+            "総合ではgranite-4.2-8bが68.4で上回る",
+            "推論分野は71.6で、比較モデルより低め"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "手元のPCで日本語LLMを試したい",
+              "then": "GGUF（Q4_K_M）版は約5.5GB。量子化版は未評価",
+              "tone": "info"
+            },
+            {
+              "when": "本番サービスに組み込みたい",
+              "then": "LLMCは研究開発用と位置づけ。自分の用途で検証を",
+              "tone": "warn"
+            },
+            {
+              "when": "スコアで選びたい",
+              "then": "数値はすべて発表元（LLMC）の評価値",
+              "tone": "warn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "CSSでGIFアニメの再生を止められる「image-animation」、仕様の新ドラフト公開",
+      "published": "2026年12月25日",
+      "source": "W3C CSS Working Group",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "GIFなどの動く画像を、CSSだけで止められる仕様が前進した",
+          "sub": "W3CのCSS WGが12/25、CSS Image Animation Module Level 1の新ドラフトを公開"
+        },
+        {
+          "layout": "code",
+          "heading": "動きを減らす設定の人には止めて見せる",
+          "caption": "ルートに指定すると、継承でページ全体に効く",
+          "code": "@media (prefers-reduced-motion: reduce) {\n  :root {\n    image-animation: paused;\n  }\n}",
+          "note": "仕様に載っている例をもとにした記述（まだドラフト）"
+        },
+        {
+          "layout": "points",
+          "heading": "image-animation の4つの値",
+          "points": [
+            "normal: 画像形式どおりに再生（初期値）",
+            "paused: いま表示中のフレームで止める",
+            "stopped: 静止画として表示する",
+            "running: 要素ごとに独立したタイムラインで再生"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "アニメGIFを多用するサイト",
+              "then": "動きを減らす設定への対応がCSSで書ける方向に",
+              "tone": "info"
+            },
+            {
+              "when": "動く画像だけにスタイルを当てたい",
+              "then": "疑似クラス :animated-image が定義された",
+              "tone": "info"
+            },
+            {
+              "when": "すぐ本番で使いたい",
+              "then": "作業中のドラフトで、仕様は今後変わる可能性がある",
+              "tone": "warn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "language",
+      "title": "Rust 1.101.0、関数ごとに最適化の方針を選べるように",
+      "published": "2026年12月24日",
+      "source": "Rust公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Rustで、関数ひとつ単位に最適化の方針を指定できるようになった",
+          "sub": "Rust 1.101.0が12/24にstable。#[optimize]属性とCargoのtrim-pathsが安定化"
+        },
+        {
+          "layout": "code",
+          "heading": "関数ごとに size / speed / none を選ぶ",
+          "caption": "全体は速度優先でも、この関数だけはサイズ優先にできる",
+          "code": "#[optimize(size)]\nfn rarely_called() {\n    // 説明用の例\n}",
+          "note": "opt-level=0のビルドでは効果がなく、あくまでヒント。関数名は説明用の例"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "成果物から手元のパスを消せる",
+          "before": {
+            "label": "変更前（1.100）",
+            "text": "ビルド成果物に絶対パスが残る"
+          },
+          "after": {
+            "label": "変更後（1.101）",
+            "code": "[profile.release]\ntrim-paths = \"object\""
+          },
+          "note": "公式ブログの記述例。既定は \"none\"。将来、一部の組み込みプロファイルで \"object\" を既定にすることを検討中"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "git依存のクレートを使っている",
+              "then": "gitコマンドがあれば優先して使う。将来は必須になる予定",
+              "tone": "warn"
+            },
+            {
+              "when": "デバッガに頼っている",
+              "then": "build.profileでdebugを既定にできる",
+              "tone": "info"
+            },
+            {
+              "when": "すぐ試したい",
+              "then": "rustup update stable で更新",
+              "tone": "action"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: LLM-jp-4.2 8Bは日本語評価で首位。研究開発用の位置づけ",
+      "Web: image-animationで動く画像をCSSで止める方向へ。まだドラフト段階",
+      "プログラミング言語: Rust 1.101で関数単位の最適化とtrim-pathsが使える"
+    ],
+    "closing": "年末年始のちょっとした時間に、どれか1つ試してみてください。"
+  }
+}
