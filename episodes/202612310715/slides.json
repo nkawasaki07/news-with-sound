@@ -1,0 +1,207 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2026年12月31日（木）",
+  "subTheme": "モバイル・デスクトップ",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "Sand.ai、音声付き動画生成モデルMAGI-2の重みを公開",
+      "published": "2026年12月28日",
+      "source": "Runtime Wire、Sand.ai公式GitHub・Hugging Face",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "音声付き動画モデルMAGI-2の本体を、手元のGPUで動かせるようになった",
+          "sub": "Sand.aiが12/28、重みをHugging Faceで、推論コードをGitHubで公開"
+        },
+        {
+          "layout": "stats",
+          "heading": "モデルの規模",
+          "stats": [
+            {
+              "value": "482B",
+              "label": "総パラメータ"
+            },
+            {
+              "value": "27B",
+              "label": "1トークンで動く分（MoE）"
+            },
+            {
+              "value": "965GB",
+              "label": "主チェックポイント（16ビット）"
+            }
+          ]
+        },
+        {
+          "layout": "points",
+          "heading": "何を作れるか",
+          "points": [
+            "540pか720pの映像を直接生成する",
+            "44.1kHzのステレオ音声を映像と同時に作る",
+            "入力はテキスト、最初のコマの静止画、参照の画像・動画・音声"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "手元で動かしたい",
+              "then": "メモリ約240GBのGPUが8枚必要",
+              "tone": "warn"
+            },
+            {
+              "when": "会社で使いたい",
+              "then": "社内評価も含め、商用は別途の書面契約が必要",
+              "tone": "action"
+            },
+            {
+              "when": "気軽に試したい",
+              "then": "8月公開のPreview（114B、Apache 2.0）も選べる",
+              "tone": "info"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "Prisma ORM 8が正式版に、PostgreSQLで本番対応",
+      "published": "2026年12月25日",
+      "source": "Prisma公式Changelog、Prisma公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "作り直したPrisma ORM 8が、PostgreSQLで本番に使えるようになった",
+          "sub": "Prismaが12/23に発表し、12/25に一般提供を告知。最初の安定版は8.0.1"
+        },
+        {
+          "layout": "stats",
+          "heading": "軽く、速く（Prisma発表値）",
+          "stats": [
+            {
+              "value": "1.3MB",
+              "label": "Prisma 7の圧縮後サイズ"
+            },
+            {
+              "value": "270KB",
+              "label": "Prisma 8の圧縮後サイズ"
+            }
+          ]
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "undefined の条件で全件削除しない",
+          "before": {
+            "label": "Prisma 7（説明用の例）",
+            "text": "条件の undefined は黙って無視され、where({ id: undefined }).deleteAll() で全件が消える恐れ"
+          },
+          "after": {
+            "label": "Prisma 8",
+            "text": "undefined を渡すとエラー。全件を対象にするときは where(all()) と明示する"
+          },
+          "note": "任意の条件は with() で書く"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "PostgreSQLで新規に始める",
+              "then": "npm create prisma@latest で8を使える",
+              "tone": "info"
+            },
+            {
+              "when": "MySQLやSQLiteを使っている",
+              "then": "8はまだアーリーアクセス。Prisma 7は今後18か月サポート",
+              "tone": "warn"
+            },
+            {
+              "when": "7から移行したい",
+              "then": "並行稼働で段階移行できる。第三者の計測では22〜32%遅い例も",
+              "tone": "action"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "mobile",
+      "title": "Android、通信を量子コンピューター時代に備えた暗号へ",
+      "published": "2026年12月29日",
+      "source": "Android Developers Blog",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "Androidの通信が、量子コンピューターに強い鍵交換へ切り替わる",
+          "sub": "Androidチームが12/29に発表。Android 12以降の対応端末が対象"
+        },
+        {
+          "layout": "timeline",
+          "heading": "移行のスケジュール",
+          "events": [
+            {
+              "when": "2027年1月",
+              "what": "ConscryptでX25519MLKEM768を最優先に",
+              "current": true
+            },
+            {
+              "when": "2027年前半",
+              "what": "ML-DSAのプライベート信頼アンカーに対応"
+            },
+            {
+              "when": "2027年3月",
+              "what": "P-256の公開CAルート・中間証明書を信頼廃止"
+            }
+          ]
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "鍵交換の優先順が変わる",
+          "before": {
+            "label": "現在",
+            "code": "X25519, P-256, P-384"
+          },
+          "after": {
+            "label": "2027年1月以降",
+            "code": "X25519MLKEM768, P-384,\nX25519, P-256"
+          },
+          "note": "Android Developers Blog記載の順番。Conscryptへ、Google Playシステムアップデートで届く"
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            {
+              "when": "証明書ピンニングをしている",
+              "then": "P-256に依存したピンを3月までに見直す",
+              "tone": "action"
+            },
+            {
+              "when": "自社サーバー・CDNを運用している",
+              "then": "X25519MLKEM768への対応を確認する",
+              "tone": "action"
+            },
+            {
+              "when": "独自のTLSライブラリを同梱している",
+              "then": "OS経由で更新されないため、自分で更新して試す",
+              "tone": "warn"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: MAGI-2の重みが公開。ただし8枚のGPUと商用契約が前提",
+      "Web: Prisma ORM 8が正式版。軽量化と新マイグレーション、移行は検証してから",
+      "モバイル・デスクトップ: Androidは2027年1月から耐量子の鍵交換へ。3月のP-256廃止に備える"
+    ],
+    "closing": "今年も一年ありがとうございました。よいお年をお迎えください。"
+  }
+}
