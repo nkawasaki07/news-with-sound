@@ -1,0 +1,137 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2027年1月2日（土）",
+  "subTheme": "インフラ・DevOps",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "SpaceXSI、Grok 5をベータ公開 APIは一部の企業チーム限定",
+      "published": "2026年12月31日",
+      "source": "SpaceXSI開発者ドキュメント、TestingCatalog",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "1.8兆パラメータのGrok 5がベータに。APIはまだ一部の企業チームだけ",
+          "sub": "SpaceXSI（旧xAI）が12/31に公開。まずUltra会員と招待テスターが対象"
+        },
+        {
+          "layout": "stats",
+          "heading": "モデルの規模",
+          "stats": [
+            { "value": "1.8兆", "label": "総パラメータ" },
+            { "value": "576,000", "label": "文脈（入出力合計トークン）" },
+            { "value": "128,000", "label": "既定の最大出力トークン" }
+          ]
+        },
+        {
+          "layout": "points",
+          "heading": "料金は256Kトークンが境目",
+          "points": [
+            "定価は100万トークンあたり入力2ドル・出力6ドル",
+            "ベータ期間中は半額の入力1ドル・出力3ドル",
+            "256K以上は定価4ドル・12ドルで、全トークンに適用"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "APIで試したい", "then": "企業チームが選ばれないとモデル自体が表示されない", "tone": "warn" },
+            { "when": "長いプロンプトを投げる", "then": "256Kを超えると全トークンが高い料金になる", "tone": "action" },
+            { "when": "性能で選びたい", "then": "指標60（Grok 4.7は34）は報道ベースの値", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "OpenCodeの開発元、JavaScriptを書かずに作れるWebフレームワーク「blood-web」を実験公開",
+      "published": "2026年12月29日",
+      "source": "The New Stack",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "新言語Bloodだけで、JavaScriptを書かずに対話的なサイトを作る実験",
+          "sub": "OpenCodeの開発元Anomalyが公開。部品はWebAssemblyになる（The New Stack、12/29）"
+        },
+        {
+          "layout": "timeline",
+          "heading": "Bloodとblood-webの歩み",
+          "events": [
+            { "when": "12月22日", "what": "言語BloodをMITライセンスで公開" },
+            { "when": "12月26日", "what": "blood-webのリポジトリに最初のコミット" },
+            { "when": "12月29日", "what": "The New Stackが実験的フレームワークを報道", "current": true }
+          ]
+        },
+        {
+          "layout": "points",
+          "heading": "10,000行の作成でReact 19とSolidに比べると",
+          "points": [
+            "作成時間はBlood 45ms、React 19は125ms、Solidは20ms",
+            "メモリはBlood 45MB、React 19は31MB、Solidは20MB",
+            "計測はChrome 159でDax Raad氏が発表した値"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "本番サイトに使いたい", "then": "1.0まで後方互換なし。暗号・TLSのコードも未監査", "tone": "warn" },
+            { "when": "JSを完全にゼロにしたい", "then": "ページ更新用にフレームワーク側のJSは送られる", "tone": "info" },
+            { "when": "開発環境として試す", "then": "組み込みWebサーバーとホットリロードはまだない", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "infra",
+      "title": "Amazon RDSのブルー/グリーンデプロイ、暗号化キーの変更をほぼ無停止で可能に",
+      "published": "2026年12月29日",
+      "source": "AWS What's New、vinish.dev",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "RDSの暗号化やKMSキーの変更が、ほぼ止めずにできるようになった",
+          "sub": "AWSが12/29に発表。ブルー/グリーンデプロイのグリーン側を別のKMSキーで作れる"
+        },
+        {
+          "layout": "beforeAfter",
+          "heading": "暗号化の変え方が変わった",
+          "before": { "label": "これまで", "text": "スナップショットを別キーでコピーして復元する。長い停止と手作業が必要" },
+          "after": { "label": "これから", "text": "新キーのグリーン環境をレプリケーションで同期し、最小限の停止で切り替える" },
+          "note": "対象はAurora MySQL・Aurora PostgreSQL・RDS for MySQL・PostgreSQL・MariaDB"
+        },
+        {
+          "layout": "steps",
+          "heading": "切り替えの流れ",
+          "steps": [
+            "KMSキーを用意し、キーポリシーでRDSが使えるか確認する",
+            "TargetKmsKeyId を指定してブルー/グリーンデプロイを作成する",
+            "同期が追いつくのを待ってテストし、切り替える"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "暗号化なしのDBが残っている", "then": "ブルー/グリーンで暗号化へ移行できる", "tone": "action" },
+            { "when": "切り替え後の運用", "then": "リソースIDが変わる。IAMポリシーや監視を見直す", "tone": "warn" },
+            { "when": "Redshiftとゼロ ETL統合中", "then": "切り替え前に削除し、後で再作成が必要", "tone": "warn" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Grok 5は1.8兆パラメータ。APIは企業チーム限定で、256K超の料金に注意",
+      "Web: blood-webはJSを書かないWeb開発の実験。メモリが課題で本番向けではない",
+      "インフラ・DevOps: RDSの暗号化キー変更がほぼ無停止に。片方向とリソースIDの変化に注意"
+    ],
+    "closing": "新しい年も、手を動かす開発者に役立つニュースをお届けします"
+  }
+}
