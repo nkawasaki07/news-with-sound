@@ -1,0 +1,138 @@
+{
+  "version": 2,
+  "title": "AIとWebの最前線 デイリーニュースキャスト",
+  "dateLabel": "2027年1月2日（土）",
+  "subTheme": "インフラ・DevOps",
+  "topics": [
+    {
+      "number": 1,
+      "category": "ai",
+      "title": "アリババ、画像の生成と編集を1つでこなすQwen-Image-3.5を公開",
+      "published": "2026年12月30日",
+      "source": "XenoSpectrum、Alibaba Cloud Model Studio",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "画像の生成と編集を1つのモデルで。参照画像が増えて料金は下がった",
+          "sub": "アリババのQwenチームが12/30にQwen-Image-3.5を発表。APIのみで提供"
+        },
+        {
+          "layout": "stats",
+          "heading": "参照画像の上限（3.0→3.5）",
+          "stats": [
+            { "value": "3枚", "label": "Qwen-Image-3.0" },
+            { "value": "10枚", "label": "Qwen-Image-3.5" }
+          ]
+        },
+        {
+          "layout": "points",
+          "heading": "編集モードの使い分け",
+          "points": [
+            "consistent_edit を true にすると連続編集モード",
+            "100回超の編集でも一貫性を保つとアリババが説明（検証の詳細は非公開）",
+            "force_rgba で背景が透明なRGBA画像を出力",
+            "透明背景と連続編集は併用できない"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "商品画像を大量に作りたい", "then": "1K画像（文章のみ）は0.012ドル。3.0の0.030ドルより安い", "tone": "info" },
+            { "when": "手元のGPUで動かしたい", "then": "重みの公開はなし。APIのみで使える", "tone": "warn" },
+            { "when": "同じ画像を何度も直したい", "then": "連続編集モードを試す。100回超の一貫性は発表元の値", "tone": "action" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "category": "web",
+      "title": "独自エンジンのブラウザLadybird、Windows版アルファを公開",
+      "published": "2026年12月30日",
+      "source": "SiliconANGLE",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "ゼロから作ったブラウザエンジンが、Windowsでも試せるようになった",
+          "sub": "Ladybird Browser Initiativeが12/30、バージョン2026.53.0でWindows版アルファを公開"
+        },
+        {
+          "layout": "timeline",
+          "heading": "アルファ版の広がり",
+          "events": [
+            { "when": "2026年11月23日", "what": "macOS・Linux版のアルファを公開" },
+            { "when": "最初の8日間", "what": "不具合・クラッシュ報告が3,700件超" },
+            { "when": "2026年12月30日", "what": "Windows版アルファを前倒しで公開", "current": true }
+          ]
+        },
+        {
+          "layout": "points",
+          "heading": "Windows版でできること",
+          "points": [
+            "対象はWindows 10以降のx64パソコン",
+            "描画はDirect3D、動画はGPUでデコード",
+            "Windowsのスペルチェック・メディア操作と連携",
+            "Webコンテンツはサンドボックスで隔離、自動更新に対応"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "Webサイトを作っている", "then": "独自エンジンで表示が崩れないか確認し、ブラウザ内から報告できる", "tone": "action" },
+            { "when": "普段使いのブラウザにしたい", "then": "アルファ版のためセキュリティの保証はない", "tone": "warn" },
+            { "when": "Windowsで試したい", "then": "Windows 10以降のx64パソコンが対象。2026.53.0から", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "category": "infra",
+      "title": "Kubernetes 1.38、kubectl drainの進み具合をNodeの状態に書き込む機能",
+      "published": "2026年12月31日",
+      "source": "Kubernetes公式ブログ",
+      "pages": [
+        {
+          "layout": "hero",
+          "message": "「このノードはいまドレイン中か」を、他のツールからも判断できる",
+          "sub": "Kubernetes公式ブログが12/31、1.38のアルファ機能としてkubectl drainの状態報告を解説"
+        },
+        {
+          "layout": "code",
+          "heading": "環境変数を付けて実行するだけ",
+          "caption": "機能フラグ NodeLifecycleConditions を有効にしたクラスタで使う",
+          "code": "KUBECTL_DRAIN_NODE_CONDITIONS=true \\\n  kubectl drain <node-name>\n\nKUBECTL_DRAIN_NODE_CONDITIONS=true \\\n  kubectl uncordon <node-name>",
+          "note": "書き込みには nodes/status の patch 権限が必要"
+        },
+        {
+          "layout": "steps",
+          "heading": "コンディションの移り変わり",
+          "steps": [
+            "drain開始: DrainInProgress=True、Drained=False",
+            "条件を満たす: DrainInProgress=False、Drained=True",
+            "失敗・中断・uncordon: 両方 False（理由は KubectlDrainFailed など）"
+          ]
+        },
+        {
+          "layout": "impact",
+          "heading": "自分に関係ある？",
+          "rows": [
+            { "when": "ドレインと連携する自動化ツールを作っている", "then": "DrainInProgress と Drained を見て判断できる", "tone": "info" },
+            { "when": "Drained=True を停止の合図にしたい", "then": "Podゼロや停止可の意味ではない。別途確認する", "tone": "warn" },
+            { "when": "kubectl が途中で異常終了した", "then": "DrainInProgress=True が残るので、管理者が確認して消す", "tone": "action" }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "points": [
+      "生成AI: Qwen-Image-3.5は参照画像10枚・1K画像0.012ドル。重みはなくAPIのみ",
+      "Web: LadybirdがWindows 10以降のx64に対応。独自エンジンでの表示確認に使える",
+      "インフラ・DevOps: Kubernetes 1.38でドレイン状況をNodeコンディションとして共有できる"
+    ],
+    "closing": "今年も開発者に役立つ最新情報をお届けしていきます。良い週末を！"
+  }
+}
